@@ -1,0 +1,2002 @@
+crates:
+  bms_eagle_ascendant:
+    name: Wyrmrest
+    icon: bms_metals:dragon_fossil_helmet
+    milestones:
+      15: dragon_fossil_dragon_fossil_helmet
+      30: dragon_fossil_dragon_fossil_chestplate
+      45: dragon_fossil_dragon_fossil_leggings
+      60: dragon_fossil_dragon_fossil_boots
+      80: dragon_fossil_dragon_fossil_pickaxe
+      90: dragon_fossil_dragon_fossil_bow
+      100: dragon_fossil_dragon_fossil_sword
+      110: dragon_fossil_dragon_fossil_shield
+      120: dragon_fossil_dragon_fossil_axe
+      130: dragon_fossil_dragon_fossil_crossbow
+      140: dragon_fossil_dragon_fossil_shovel
+      150: dragon_fossil_dragon_fossil_mace
+      160: dragon_fossil_dragon_fossil_hoe
+      180: dragon_fossil_dragon_fossil_spear
+      200: dragon_fossil_dragonslayer_cape
+  bms_dark_loyal:
+    name: Umbral Forge
+    icon: bms_metals:dark_metal_helmet
+    milestones:
+      15: dark_metal_dark_metal_helmet
+      30: dark_metal_dark_metal_chestplate
+      45: dark_metal_dark_metal_leggings
+      60: dark_metal_dark_metal_boots
+      80: dark_metal_dark_metal_pickaxe
+      90: dark_metal_dark_metal_bow
+      100: dark_metal_dark_metal_sword
+      110: dark_metal_dark_metal_shield
+      120: dark_metal_dark_metal_axe
+      130: dark_metal_dark_metal_crossbow
+      140: dark_metal_dark_metal_shovel
+      150: dark_metal_dark_metal_fishingrod
+      160: dark_metal_dark_metal_hoe
+      180: dark_metal_dark_metal_spear
+      200: dark_metal_dark_lord_cape
+  bms_imperial_drakegoat:
+    name: Astral Vault
+    icon: bms_metals:star_metal_helmet
+    milestones:
+      15: star_metal_star_metal_helmet
+      30: star_metal_star_metal_chestplate
+      45: star_metal_star_metal_leggings
+      60: star_metal_star_metal_boots
+      80: star_metal_star_metal_pickaxe
+      90: star_metal_star_metal_bow
+      100: star_metal_star_metal_sword
+      110: star_metal_star_metal_shield
+      120: star_metal_star_metal_axe
+      130: star_metal_star_metal_crossbow
+      140: star_metal_star_metal_shovel
+      150: star_metal_star_metal_fishingrod
+      160: star_metal_star_metal_hoe
+      180: star_metal_star_metal_spear
+      200: star_metal_hero_cape
+  bms_cursed_archivist:
+    name: Forbidden Codex
+    icon: bms_cursed_archivist:cursed_archivist_helmet
+    milestones:
+      15: cursed_archivist_cursed_archivist_helmet
+      30: cursed_archivist_cursed_archivist_chestplate
+      45: cursed_archivist_cursed_archivist_leggings
+      60: cursed_archivist_cursed_archivist_boots
+      80: cursed_archivist_cursed_archivist_pickaxe
+      90: cursed_archivist_cursed_archivist_shovel
+      100: cursed_archivist_cursed_archivist_sword
+      110: cursed_archivist_cursed_archivist_hoe
+      120: cursed_archivist_cursed_archivist_axe
+      130: cursed_archivist_cursed_archivist_spear
+      140: cursed_archivist_cursed_archivist_bow
+      150: cursed_archivist_cursed_archivist_shield
+      160: cursed_archivist_cursed_archivist_crossbow
+      170: cursed_archivist_cursed_archivist_fishingrod
+      180: cursed_archivist_cursed_archivist_mace
+      200: cursed_archivist_cursed_archivist_wings
+  bms_dragon_mecha_overlord:
+    name: Sovereign Flame
+    icon: bms_imperial_drakegoat:imperial_drakegoat_helmet
+    milestones:
+      15: imperial_drakegoat_imperial_drakegoat_helmet
+      30: imperial_drakegoat_imperial_drakegoat_chestplate
+      45: imperial_drakegoat_imperial_drakegoat_leggings
+      60: imperial_drakegoat_imperial_drakegoat_boots
+      80: imperial_drakegoat_imperial_drakegoat_pickaxe
+      90: imperial_drakegoat_imperial_drakegoat_shovel
+      100: imperial_drakegoat_imperial_drakegoat_sword
+      110: imperial_drakegoat_imperial_drakegoat_hoe
+      120: imperial_drakegoat_imperial_drakegoat_axe
+      130: imperial_drakegoat_imperial_drakegoat_spear
+      140: imperial_drakegoat_imperial_drakegoat_bow
+      150: imperial_drakegoat_imperial_drakegoat_shield
+      160: imperial_drakegoat_imperial_drakegoat_crossbow
+      170: imperial_drakegoat_imperial_drakegoat_fishingrod
+      180: imperial_drakegoat_imperial_drakegoat_mace
+      200: imperial_drakegoat_imperial_drakegoat_wings
+gear:
+  dragon_fossil_dragon_fossil_helmet:
+    item: bms_metals:dragon_fossil_helmet
+    name: '&7&lDragonslayer Helmet'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - '&7Respiration III'
+    - ''
+    - '&7&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+4'
+    - '&8▪ &7Armor Toughness &f+4.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fAquatic I'
+    - '&7  Breathe underwater while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 4
+      mending: 1
+      respiration: 3
+    custom-enchants:
+      aquatic: 1
+  dragon_fossil_dragon_fossil_chestplate:
+    item: bms_metals:dragon_fossil_chestplate
+    name: '&7&lDragonslayer Chestplate'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - ''
+    - '&7&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+9'
+    - '&8▪ &7Armor Toughness &f+4.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fArmored I'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 4
+      mending: 1
+    custom-enchants:
+      armored: 1
+  dragon_fossil_dragon_fossil_leggings:
+    item: bms_metals:dragon_fossil_leggings
+    name: '&7&lDragonslayer Leggings'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - ''
+    - '&7&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+7'
+    - '&8▪ &7Armor Toughness &f+4.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fArmored I'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 4
+      mending: 1
+    custom-enchants:
+      armored: 1
+  dragon_fossil_dragon_fossil_boots:
+    item: bms_metals:dragon_fossil_boots
+    name: '&7&lDragonslayer Boots'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - '&7Feather Falling IV'
+    - ''
+    - '&7&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+4'
+    - '&8▪ &7Armor Toughness &f+4.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fGears I'
+    - '&7  Speed I while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 4
+      mending: 1
+      feather_falling: 4
+    custom-enchants:
+      gears: 1
+  dragon_fossil_dragon_fossil_sword:
+    item: bms_dark_crusader:sword
+    name: '&7&lDragonslayer Sword'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Sharpness VI'
+    - '&7Unbreaking V'
+    - '&7Looting III'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fCritical II'
+    - '&7  Critical hits can deal extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      sharpness: 6
+      unbreaking: 5
+      looting: 3
+      mending: 1
+    custom-enchants:
+      critical: 2
+  dragon_fossil_dragon_fossil_axe:
+    item: bms_dark_crusader:axe
+    name: '&7&lDragonslayer Axe'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Sharpness VI'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fTimber II'
+    - '&7  Chance to fell a tree with one chop.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+      sharpness: 6
+    custom-enchants:
+      timber: 2
+  dragon_fossil_dragon_fossil_pickaxe:
+    item: bms_dark_crusader:pickaxe
+    name: '&7&lDragonslayer Pickaxe'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Fortune III'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fExperience II'
+    - '&7  Chance for extra experience from ores.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+      fortune: 3
+    custom-enchants:
+      experience: 2
+  dragon_fossil_dragon_fossil_shovel:
+    item: bms_dark_crusader:shovel
+    name: '&7&lDragonslayer Shovel'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  dragon_fossil_dragon_fossil_hoe:
+    item: bms_dark_crusader:hoe
+    name: '&7&lDragonslayer Hoe'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  dragon_fossil_dragon_fossil_spear:
+    item: bms_dark_crusader:spear
+    name: '&7&lDragonslayer Spear'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  dragon_fossil_dragonslayer_cape:
+    item: bms_metals:dragonslayer_cape
+    name: '&7&lDragonslayer Cape'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - ''
+    - '&7&lEPIC'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants: {}
+    custom-enchants: {}
+  dragon_fossil_book:
+    book-enchant: timber
+    book-level: 2
+  dark_metal_dark_metal_helmet:
+    item: bms_metals:dark_metal_helmet
+    name: '&x&a&5&a&5&a&5&lD&x&a&0&a&0&a&0&la&x&9&a&9&a&9&a&lr&x&9&5&9&5&9&5&lk&x&9&0&9&0&9&0&l
+      &x&8&a&8&a&8&a&lL&x&8&5&8&5&8&5&lo&x&8&0&8&0&8&0&lr&x&7&a&7&a&7&a&ld&x&7&5&7&5&7&5&l
+      &x&7&0&7&0&7&0&lH&x&6&a&6&a&6&a&le&x&6&5&6&5&6&5&ll&x&6&0&6&0&6&0&lm&x&5&a&5&a&5&a&le&x&5&5&5&5&5&5&lt'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Respiration III'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+5'
+    - '&8▪ &7Armor Toughness &f+5.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fAquatic I'
+    - '&7  Breathe underwater while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 5
+      mending: 1
+      respiration: 3
+    custom-enchants:
+      aquatic: 1
+  dark_metal_dark_metal_chestplate:
+    item: bms_metals:dark_metal_chestplate
+    name: '&x&a&5&a&5&a&5&lD&x&a&1&a&1&a&1&la&x&9&d&9&d&9&d&lr&x&9&8&9&8&9&8&lk&x&9&4&9&4&9&4&l
+      &x&9&0&9&0&9&0&lL&x&8&c&8&c&8&c&lo&x&8&8&8&8&8&8&lr&x&8&3&8&3&8&3&ld&x&7&f&7&f&7&f&l
+      &x&7&b&7&b&7&b&lC&x&7&7&7&7&7&7&lh&x&7&2&7&2&7&2&le&x&6&e&6&e&6&e&ls&x&6&a&6&a&6&a&lt&x&6&6&6&6&6&6&lp&x&6&2&6&2&6&2&ll&x&5&d&5&d&5&d&la&x&5&9&5&9&5&9&lt&x&5&5&5&5&5&5&le'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+10'
+    - '&8▪ &7Armor Toughness &f+5.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fArmored I'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      armored: 1
+  dark_metal_dark_metal_leggings:
+    item: bms_metals:dark_metal_leggings
+    name: '&x&a&5&a&5&a&5&lD&x&a&0&a&0&a&0&la&x&9&c&9&c&9&c&lr&x&9&7&9&7&9&7&lk&x&9&2&9&2&9&2&l
+      &x&8&d&8&d&8&d&lL&x&8&9&8&9&8&9&lo&x&8&4&8&4&8&4&lr&x&7&f&7&f&7&f&ld&x&7&b&7&b&7&b&l
+      &x&7&6&7&6&7&6&lL&x&7&1&7&1&7&1&le&x&6&d&6&d&6&d&lg&x&6&8&6&8&6&8&lg&x&6&3&6&3&6&3&li&x&5&e&5&e&5&e&ln&x&5&a&5&a&5&a&lg&x&5&5&5&5&5&5&ls'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+8'
+    - '&8▪ &7Armor Toughness &f+5.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fArmored I'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      armored: 1
+  dark_metal_dark_metal_boots:
+    item: bms_metals:dark_metal_boots
+    name: '&x&a&5&a&5&a&5&lD&x&9&f&9&f&9&f&la&x&9&a&9&a&9&a&lr&x&9&4&9&4&9&4&lk&x&8&e&8&e&8&e&l
+      &x&8&8&8&8&8&8&lL&x&8&3&8&3&8&3&lo&x&7&d&7&d&7&d&lr&x&7&7&7&7&7&7&ld&x&7&2&7&2&7&2&l
+      &x&6&c&6&c&6&c&lB&x&6&6&6&6&6&6&lo&x&6&0&6&0&6&0&lo&x&5&b&5&b&5&b&lt&x&5&5&5&5&5&5&ls'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Protection IV'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Feather Falling IV'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8▪ &7Armor &f+5'
+    - '&8▪ &7Armor Toughness &f+5.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fGears I'
+    - '&7  Speed I while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 4
+      unbreaking: 5
+      mending: 1
+      feather_falling: 4
+    custom-enchants:
+      gears: 1
+  dark_metal_dark_metal_sword:
+    item: bms_yinyang:yin_sword
+    name: '&5&lDark Lord Sword'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Sharpness V'
+    - '&7Unbreaking V'
+    - '&7Looting III'
+    - '&7Mending I'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fCritical I'
+    - '&7  Critical hits can deal extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      sharpness: 5
+      unbreaking: 5
+      looting: 3
+      mending: 1
+    custom-enchants:
+      critical: 1
+  dark_metal_dark_metal_axe:
+    item: bms_yinyang:yin_axe
+    name: '&5&lDark Lord Axe'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Efficiency V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Sharpness V'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fTimber I'
+    - '&7  Chance to fell a tree with one chop.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 5
+      unbreaking: 5
+      mending: 1
+      sharpness: 5
+    custom-enchants:
+      timber: 1
+  dark_metal_dark_metal_pickaxe:
+    item: bms_yinyang:yin_pickaxe
+    name: '&5&lDark Lord Pickaxe'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Efficiency V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Fortune III'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fExperience I'
+    - '&7  Chance for extra experience from ores.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 5
+      unbreaking: 5
+      mending: 1
+      fortune: 3
+    custom-enchants:
+      experience: 1
+  dark_metal_dark_metal_shovel:
+    item: bms_yinyang:yin_shovel
+    name: '&5&lDark Lord Shovel'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Efficiency V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 5
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  dark_metal_dark_metal_hoe:
+    item: bms_yinyang:yin_hoe
+    name: '&5&lDark Lord Hoe'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Efficiency V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 5
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  dark_metal_dark_metal_spear:
+    item: bms_metals:dark_metal_spear
+    name: '&5&lDark Lord Spear'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  dark_metal_dark_lord_cape:
+    item: bms_metals:dark_lord_cape
+    name: '&5&lDark Lord Cape'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - ''
+    - '&5&lEPIC'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants: {}
+    custom-enchants: {}
+  dark_metal_book:
+    book-enchant: rebound
+    book-level: 2
+  star_metal_star_metal_helmet:
+    item: bms_metals:star_metal_helmet
+    name: '&b&lHero Helmet'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Respiration III'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+6'
+    - '&8▪ &7Armor Toughness &f+6.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fAquatic I'
+    - '&7  Breathe underwater while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 5
+      mending: 1
+      respiration: 3
+    custom-enchants:
+      aquatic: 1
+  star_metal_star_metal_chestplate:
+    item: bms_metals:star_metal_chestplate
+    name: '&b&lHero Chestplate'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+11'
+    - '&8▪ &7Armor Toughness &f+6.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      armored: 2
+  star_metal_star_metal_leggings:
+    item: bms_metals:star_metal_leggings
+    name: '&b&lHero Leggings'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+9'
+    - '&8▪ &7Armor Toughness &f+6.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      armored: 2
+  star_metal_star_metal_boots:
+    item: bms_metals:star_metal_boots
+    name: '&b&lHero Boots'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Feather Falling IV'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+6'
+    - '&8▪ &7Armor Toughness &f+6.0'
+    - '&8▪ &7Knockback Resistance &f+0.1'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fGears I'
+    - '&7  Speed I while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 5
+      mending: 1
+      feather_falling: 4
+    custom-enchants:
+      gears: 1
+  star_metal_star_metal_sword:
+    item: bms_yinyang:yang_sword
+    name: '&b&lHero Sword'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Sharpness VI'
+    - '&7Unbreaking V'
+    - '&7Looting III'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fCritical II'
+    - '&7  Critical hits can deal extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      sharpness: 6
+      unbreaking: 5
+      looting: 3
+      mending: 1
+    custom-enchants:
+      critical: 2
+  star_metal_star_metal_axe:
+    item: bms_yinyang:yang_axe
+    name: '&b&lHero Axe'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Sharpness VI'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fTimber II'
+    - '&7  Chance to fell a tree with one chop.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+      sharpness: 6
+    custom-enchants:
+      timber: 2
+  star_metal_star_metal_pickaxe:
+    item: bms_yinyang:yang_pickaxe
+    name: '&b&lHero Pickaxe'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - '&7Fortune III'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fExperience II'
+    - '&7  Chance for extra experience from ores.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+      fortune: 3
+    custom-enchants:
+      experience: 2
+  star_metal_star_metal_shovel:
+    item: bms_yinyang:yang_shovel
+    name: '&b&lHero Shovel'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  star_metal_star_metal_hoe:
+    item: bms_yinyang:yang_hoe
+    name: '&b&lHero Hoe'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  star_metal_star_metal_spear:
+    item: bms_metals:star_metal_spear
+    name: '&b&lHero Spear'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  star_metal_hero_cape:
+    item: bms_metals:hero_cape
+    name: '&b&lHero Cape'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants: {}
+    custom-enchants: {}
+  star_metal_book:
+    book-enchant: critical
+    book-level: 2
+  cursed_archivist_cursed_archivist_helmet:
+    item: bms_cursed_archivist:cursed_archivist_helmet
+    name: '&d&lCursed Archivist Helmet'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Respiration III'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+3'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fAquatic I'
+    - '&7  Breathe underwater while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+      respiration: 3
+    custom-enchants:
+      aquatic: 1
+  cursed_archivist_cursed_archivist_chestplate:
+    item: bms_cursed_archivist:cursed_archivist_chestplate
+    name: '&d&lCursed Archivist Chestplate'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+8'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      armored: 2
+  cursed_archivist_cursed_archivist_leggings:
+    item: bms_cursed_archivist:cursed_archivist_leggings
+    name: '&d&lCursed Archivist Leggings'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+6'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      armored: 2
+  cursed_archivist_cursed_archivist_boots:
+    item: bms_cursed_archivist:cursed_archivist_boots
+    name: '&d&lCursed Archivist Boots'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Feather Falling IV'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+3'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fGears I'
+    - '&7  Speed I while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+      feather_falling: 4
+    custom-enchants:
+      gears: 1
+  cursed_archivist_cursed_archivist_sword:
+    item: bms_cursed_archivist:cursed_archivist_sword
+    name: '&d&lCursed Archivist Sword'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Sharpness VI'
+    - '&7Unbreaking VI'
+    - '&7Looting III'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fCritical II'
+    - '&7  Critical hits can deal extra damage.'
+    - '&d▸ &fRebound I'
+    - '&7  Chance to recover health after a kill.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      sharpness: 6
+      unbreaking: 6
+      looting: 3
+      mending: 1
+    custom-enchants:
+      critical: 2
+      rebound: 1
+  cursed_archivist_cursed_archivist_axe:
+    item: bms_cursed_archivist:cursed_archivist_axe
+    name: '&d&lCursed Archivist Axe'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Sharpness VI'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fTimber II'
+    - '&7  Chance to fell a tree with one chop.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+      sharpness: 6
+    custom-enchants:
+      timber: 2
+  cursed_archivist_cursed_archivist_pickaxe:
+    item: bms_cursed_archivist:cursed_archivist_pickaxe
+    name: '&d&lCursed Archivist Pickaxe'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Fortune III'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fExperience II'
+    - '&7  Chance for extra experience from ores.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+      fortune: 3
+    custom-enchants:
+      experience: 2
+  cursed_archivist_cursed_archivist_shovel:
+    item: bms_cursed_archivist:cursed_archivist_shovel
+    name: '&d&lCursed Archivist Shovel'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  cursed_archivist_cursed_archivist_hoe:
+    item: bms_cursed_archivist:cursed_archivist_hoe
+    name: '&d&lCursed Archivist Hoe'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  cursed_archivist_cursed_archivist_spear:
+    item: bms_cursed_archivist:cursed_archivist_spear
+    name: '&d&lCursed Archivist Spear'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  cursed_archivist_cursed_archivist_bow:
+    item: bms_cursed_archivist:cursed_archivist_bow
+    name: '&d&lCursed Archivist Bow'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Power VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      power: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  cursed_archivist_cursed_archivist_crossbow:
+    item: bms_cursed_archivist:cursed_archivist_crossbow
+    name: '&d&lCursed Archivist Crossbow'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Quick Charge III'
+    - '&7Piercing IV'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      quick_charge: 3
+      piercing: 4
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  cursed_archivist_cursed_archivist_shield:
+    item: bms_cursed_archivist:cursed_archivist_shield
+    name: '&d&lCursed Archivist Shield'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  cursed_archivist_cursed_archivist_fishingrod:
+    item: bms_cursed_archivist:cursed_archivist_fishingrod
+    name: '&d&lCursed Archivist Fishing Rod'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Luck Of The Sea III'
+    - '&7Lure III'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fBait I'
+    - '&7  Chance to receive double fishing drops.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      luck_of_the_sea: 3
+      lure: 3
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      bait: 1
+  cursed_archivist_cursed_archivist_mace:
+    item: bms_cursed_archivist:cursed_archivist_mace
+    name: '&d&lCursed Archivist Mace'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - '&7Density V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      density: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  cursed_archivist_cursed_archivist_wings:
+    item: bms_cursed_archivist:cursed_archivist_wings
+    name: '&d&lCursed Archivist Wings'
+    lore:
+    - '&8Forbidden Codex Collection'
+    - '&8────────────────────'
+    - ''
+    - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants: {}
+    custom-enchants: {}
+  cursed_archivist_book:
+    book-enchant: piercing
+    book-level: 3
+  imperial_drakegoat_imperial_drakegoat_helmet:
+    item: bms_imperial_drakegoat:imperial_drakegoat_helmet
+    name: '&6&lImperial Drakegoat Helmet'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Respiration III'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+3'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fAquatic I'
+    - '&7  Breathe underwater while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+      respiration: 3
+    custom-enchants:
+      aquatic: 1
+    armor-base: HELMET
+  imperial_drakegoat_imperial_drakegoat_chestplate:
+    item: bms_imperial_drakegoat:imperial_drakegoat_chestplate
+    name: '&6&lImperial Drakegoat Chestplate'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+8'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      armored: 2
+    armor-base: CHESTPLATE
+  imperial_drakegoat_imperial_drakegoat_leggings:
+    item: bms_imperial_drakegoat:imperial_drakegoat_leggings
+    name: '&6&lImperial Drakegoat Leggings'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+6'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      armored: 2
+    armor-base: LEGGINGS
+  imperial_drakegoat_imperial_drakegoat_boots:
+    item: bms_imperial_drakegoat:imperial_drakegoat_boots
+    name: '&6&lImperial Drakegoat Boots'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Feather Falling IV'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8▪ &7Armor &f+3'
+    - '&8▪ &7Armor Toughness &f+3'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fGears I'
+    - '&7  Speed I while equipped.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+      feather_falling: 4
+    custom-enchants:
+      gears: 1
+    armor-base: BOOTS
+  imperial_drakegoat_imperial_drakegoat_sword:
+    item: bms_imperial_drakegoat:imperial_drakegoat_sword
+    name: '&6&lImperial Drakegoat Sword'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Sharpness VI'
+    - '&7Unbreaking VI'
+    - '&7Looting III'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fCritical II'
+    - '&7  Critical hits can deal extra damage.'
+    - '&6▸ &fRebound I'
+    - '&7  Chance to recover health after a kill.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      sharpness: 6
+      unbreaking: 6
+      looting: 3
+      mending: 1
+    custom-enchants:
+      critical: 2
+      rebound: 1
+  imperial_drakegoat_imperial_drakegoat_axe:
+    item: bms_imperial_drakegoat:imperial_drakegoat_axe
+    name: '&6&lImperial Drakegoat Axe'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Sharpness VI'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fTimber II'
+    - '&7  Chance to fell a tree with one chop.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+      sharpness: 6
+    custom-enchants:
+      timber: 2
+  imperial_drakegoat_imperial_drakegoat_pickaxe:
+    item: bms_imperial_drakegoat:imperial_drakegoat_pickaxe
+    name: '&6&lImperial Drakegoat Pickaxe'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Fortune III'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fExperience II'
+    - '&7  Chance for extra experience from ores.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+      fortune: 3
+    custom-enchants:
+      experience: 2
+  imperial_drakegoat_imperial_drakegoat_shovel:
+    item: bms_imperial_drakegoat:imperial_drakegoat_shovel
+    name: '&6&lImperial Drakegoat Shovel'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  imperial_drakegoat_imperial_drakegoat_hoe:
+    item: bms_imperial_drakegoat:imperial_drakegoat_hoe
+    name: '&6&lImperial Drakegoat Hoe'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  imperial_drakegoat_imperial_drakegoat_spear:
+    item: bms_imperial_drakegoat:imperial_drakegoat_spear
+    name: '&6&lImperial Drakegoat Spear'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  imperial_drakegoat_imperial_drakegoat_bow:
+    item: bms_imperial_drakegoat:imperial_drakegoat_bow
+    name: '&6&lImperial Drakegoat Bow'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Power VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      power: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  imperial_drakegoat_imperial_drakegoat_crossbow:
+    item: bms_imperial_drakegoat:imperial_drakegoat_crossbow
+    name: '&6&lImperial Drakegoat Crossbow'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Quick Charge III'
+    - '&7Piercing IV'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      quick_charge: 3
+      piercing: 4
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  imperial_drakegoat_imperial_drakegoat_shield:
+    item: bms_imperial_drakegoat:imperial_drakegoat_shield
+    name: '&6&lImperial Drakegoat Shield'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  imperial_drakegoat_imperial_drakegoat_fishingrod:
+    item: bms_imperial_drakegoat:imperial_drakegoat_fishingrod
+    name: '&6&lImperial Drakegoat Fishing Rod'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Luck Of The Sea III'
+    - '&7Lure III'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8── &6✦ Enchantments &8──'
+    - '&6▸ &fBait I'
+    - '&7  Chance to receive double fishing drops.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      luck_of_the_sea: 3
+      lure: 3
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      bait: 1
+  imperial_drakegoat_imperial_drakegoat_mace:
+    item: bms_imperial_drakegoat:imperial_drakegoat_mace
+    name: '&6&lImperial Drakegoat Mace'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - '&7Density V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      density: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
+  imperial_drakegoat_imperial_drakegoat_wings:
+    item: bms_imperial_drakegoat:imperial_drakegoat_wings
+    name: '&6&lImperial Drakegoat Wings'
+    lore:
+    - '&8Sovereign Flame Collection'
+    - '&8────────────────────'
+    - ''
+    - '&6&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants: {}
+    custom-enchants: {}
+  imperial_drakegoat_book:
+    book-enchant: sniper
+    book-level: 3
+  vote_shovel:
+    material: IRON_SHOVEL
+    name: '&a&lVote Shovel'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Efficiency III'
+    - '&7Fortune I'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      efficiency: 3
+      fortune: 1
+  vote_hoe:
+    material: IRON_HOE
+    name: '&a&lVote Hoe'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Efficiency III'
+    - '&7Fortune I'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      efficiency: 3
+      fortune: 1
+  vote_pickaxe:
+    material: IRON_PICKAXE
+    name: '&a&lVote Pickaxe'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Efficiency III'
+    - '&7Fortune I'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      efficiency: 3
+      fortune: 1
+  vote_axe:
+    material: IRON_AXE
+    name: '&a&lVote Axe'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Efficiency III'
+    - '&7Fortune I'
+    - '&7Sharpness III'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      efficiency: 3
+      fortune: 1
+      sharpness: 3
+  vote_sword:
+    material: IRON_SWORD
+    name: '&a&lVote Sword'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Sharpness III'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      sharpness: 3
+  vote_boots:
+    material: IRON_BOOTS
+    name: '&a&lVote Boots'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Protection II'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      protection: 2
+  vote_leggings:
+    material: IRON_LEGGINGS
+    name: '&a&lVote Leggings'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Protection II'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      protection: 2
+  vote_chestplate:
+    material: IRON_CHESTPLATE
+    name: '&a&lVote Chestplate'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Protection II'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      protection: 2
+  vote_helmet:
+    material: IRON_HELMET
+    name: '&a&lVote Helmet'
+    lore:
+    - '&8Vote Collection'
+    - '&7Unbreaking II'
+    - '&7Protection II'
+    - ''
+    - '&a&lUNCOMMON'
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 2
+      protection: 2
+  vote_mending:
+    material: ENCHANTED_BOOK
+    enchants:
+      mending: 1
+  vote_timber:
+    book-enchant: timber
+    book-level: 3
+  dragon_fossil_dragon_fossil_bow:
+    item: bms_dark_crusader:bow
+    name: '&7&lDragonslayer Bow'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Power VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      power: 6
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  dragon_fossil_dragon_fossil_shield:
+    item: bms_dark_crusader:shield
+    name: '&7&lDragonslayer Shield'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  dragon_fossil_dragon_fossil_crossbow:
+    item: bms_dark_crusader:crossbow
+    name: '&7&lDragonslayer Crossbow'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Quick Charge III'
+    - '&7Piercing IV'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &7✦ Enchantments &8──'
+    - '&7▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      quick_charge: 3
+      piercing: 4
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  dragon_fossil_dragon_fossil_mace:
+    item: bms_dark_crusader:mace
+    name: '&7&lDragonslayer Mace'
+    lore:
+    - '&8Wyrmrest Collection'
+    - '&8────────────────────'
+    - '&7Density V'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      density: 5
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  star_metal_star_metal_bow:
+    item: bms_yinyang:yang_bow
+    name: '&b&lHero Bow'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Power VI'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      power: 6
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  star_metal_star_metal_shield:
+    item: bms_yinyang:yang_shield
+    name: '&b&lHero Shield'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 5
+      mending: 1
+    custom-enchants: {}
+  star_metal_star_metal_crossbow:
+    item: bms_yinyang:yang_crossbow
+    name: '&b&lHero Crossbow'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Quick Charge III'
+    - '&7Piercing IV'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      quick_charge: 3
+      piercing: 4
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      piercing: 2
+  star_metal_star_metal_fishingrod:
+    item: bms_yinyang:yang_fishing_rod
+    name: '&b&lHero Fishing Rod'
+    lore:
+    - '&8Astral Vault Collection'
+    - '&8────────────────────'
+    - '&7Luck Of The Sea III'
+    - '&7Lure III'
+    - '&7Unbreaking V'
+    - '&7Mending I'
+    - ''
+    - '&b&lLEGENDARY'
+    - ''
+    - '&8── &b✦ Enchantments &8──'
+    - '&b▸ &fBait I'
+    - '&7  Chance to receive double fishing drops.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      luck_of_the_sea: 3
+      lure: 3
+      unbreaking: 5
+      mending: 1
+    custom-enchants:
+      bait: 1
+  dark_metal_dark_metal_bow:
+    item: bms_yinyang:yin_bow
+    name: '&5&lDark Lord Bow'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Power V'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - ''
+    - '&5&lLEGENDARY'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fPiercing I'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      power: 5
+      unbreaking: 4
+      mending: 1
+    custom-enchants:
+      piercing: 1
+  dark_metal_dark_metal_shield:
+    item: bms_yinyang:yin_shield
+    name: '&5&lDark Lord Shield'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - ''
+    - '&5&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
+    enchants:
+      unbreaking: 4
+      mending: 1
+    custom-enchants: {}
+  dark_metal_dark_metal_crossbow:
+    item: bms_yinyang:yin_crossbow
+    name: '&5&lDark Lord Crossbow'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Quick Charge III'
+    - '&7Piercing IV'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - ''
+    - '&5&lLEGENDARY'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fPiercing I'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      quick_charge: 3
+      piercing: 4
+      unbreaking: 4
+      mending: 1
+    custom-enchants:
+      piercing: 1
+  dark_metal_dark_metal_fishingrod:
+    item: bms_yinyang:yin_fishing_rod
+    name: '&5&lDark Lord Fishing Rod'
+    lore:
+    - '&8Umbral Forge Collection'
+    - '&8────────────────────'
+    - '&7Luck Of The Sea III'
+    - '&7Lure III'
+    - '&7Unbreaking IV'
+    - '&7Mending I'
+    - ''
+    - '&5&lLEGENDARY'
+    - ''
+    - '&8── &5✦ Enchantments &8──'
+    - '&5▸ &fBait I'
+    - '&7  Chance to receive double fishing drops.'
+    - ''
+    - '&8────────────────────'
+    enchants:
+      luck_of_the_sea: 3
+      lure: 3
+      unbreaking: 4
+      mending: 1
+    custom-enchants:
+      bait: 1
+  filler_book_bms_eagle_ascendant:
+    book-enchant: experience
+    book-level: 2
+  filler_book_bms_dark_loyal:
+    book-enchant: armored
+    book-level: 2
+  filler_book_bms_imperial_drakegoat:
+    book-enchant: bait
+    book-level: 1
+  filler_book_bms_cursed_archivist:
+    book-enchant: rebound
+    book-level: 2
+  filler_book_bms_dragon_mecha_overlord:
+    book-enchant: critical
+    book-level: 2

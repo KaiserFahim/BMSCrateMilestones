@@ -1,0 +1,26 @@
+{
+  "name": "BMSCrateMilestones",
+  "repo": "BMSCrateMilestones",
+  "version": "1.1.0",
+  "live": true,
+  "artifact": "artifacts/BMSCrateMilestones-1.0.0.jar",
+  "sha256": "29641f4df8349b4870c024ce56e35da2264cd73a491230af32b1c647167136b9",
+  "source_root": null,
+  "source_files": [
+    {
+      "class": "bms/crates/BMSCrateMilestones",
+      "source": "G:\\CodexWork\\dark-crusader-astral-20261126\\BMSCrateMilestones.java",
+      "sha256": "2967ed85b0a3f3c68f4f66cb57c610d60c740b83806c789ec90069600f7adfce",
+      "alternatives": [
+        "C:\\Users\\Kaiser-Fahim\\Documents\\Codex\\2026-11-06\\can-you-access-this-api-key-4\\work\\crate-overhaul\\BMSCrateMilestones.java"
+      ]
+    }
+  ],
+  "classes_without_located_source": [],
+  "matching_local_jars": [
+    "G:\\BMS_Dungeon_Install_26_2_2026_10_30\\claim_block_audit_20261204\\BMSCrateMilestones-1.0.0.jar",
+    "G:\\CodexWork\\dark-crusader-astral-20261126\\BMSCrateMilestones-1.0.0.jar"
+  ],
+  "source_build_match": "not rebuilt; exact server artifact archived separately",
+  "binary_omitted_secret_files": []
+}

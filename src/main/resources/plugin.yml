@@ -1,0 +1,15 @@
+name: BMSCrateMilestones
+version: 1.1.0
+main: bms.crates.BMSCrateMilestones
+api-version: '1.21'
+depend:
+- ExcellentCrates
+- ItemsAdder
+- AdvancedEnchantments
+commands:
+  bmscrateadmin:
+    description: Crate integration diagnostics
+    permission: bmscrates.admin
+permissions:
+  bmscrates.admin:
+    default: op
