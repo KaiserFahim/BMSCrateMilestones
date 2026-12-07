@@ -1,11 +1,12 @@
 name: BMSCrateMilestones
-version: 1.1.0
+version: 1.2.0-equipment-sync
 main: bms.crates.BMSCrateMilestones
 api-version: '1.21'
 depend:
 - ExcellentCrates
 - ItemsAdder
 - AdvancedEnchantments
+- nightcore
 commands:
   bmscrateadmin:
     description: Crate integration diagnostics

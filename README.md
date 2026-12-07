@@ -1,12 +1,75 @@
-# BMSCrateMilestones archive
+# BMSCrateMilestones
 
-Captured 5 December 2026 from the BMS project files and the installed BMS New plugin.
+Version **1.2.0-equipment-sync**, updated 8 December 2026 for BMS New.
 
-- Plugin version: 1.1.0
-- Exact artifact SHA-256: `29641f4df8349b4870c024ce56e35da2264cd73a491230af32b1c647167136b9`
-- Source files located: 1
-- Source/build equivalence: not established by this archive operation.
+The plugin tracks crate-opening milestones and gives persistent, once-per-player
+collection rewards. Equipment rewards and their ExcellentCrates previews now
+refresh from current ItemsAdder definitions instead of retaining old stats.
 
-Start with `ARCHIVE-MANIFEST.json`, `CHAT-CONTEXT.md`, the original README/build files when present, and `src/`. `source-history/` preserves differing source variants; it is not a compilation input. `recovery-scripts/` retains relevant historical patches. Review paths and supply local dependencies before running scripts.
+## How equipment is built
 
-The archived live JAR is the authoritative installed build. Recovered source may predate bytecode patches; do not replace the server JAR without rebuilding and testing. Runtime databases, player records, credentials, worlds and downloaded commercial dependency JARs are excluded. Existing licenses and notices continue to apply; private storage does not grant an open-source license.
+1. `gear.<profile>.item` selects the ItemsAdder item and its original model/ID.
+2. Optional `stats-source` copies attributes and maximum durability from another
+   ItemsAdder ID, connecting crate weapon models to their main stat definitions.
+3. `enchants` and `custom-enchants` apply the configured crate bonuses.
+4. With `sync-stats: true`, numeric lore is calculated from the resulting item;
+   that same item is saved into the crate reward and preview.
+
+The obsolete `armor-base` override is no longer used. Removing an enchantment or
+override from live configuration does not resurrect it from bundled defaults.
+
+## Changing equipment later
+
+- Change ItemsAdder base stats, then run `/iareload`. The ItemsAdder data-loaded
+  event schedules automatic synchronization.
+- Change crate enchantments in `plugins/BMSCrateMilestones/config.yml`, then run
+  `/bmscrateadmin reload`. This reloads configuration and schedules a sync.
+- `/bmscrateadmin sync` forces a refresh; `/bmscrateadmin audit` checks milestone
+  reward definitions; `/bmscrateadmin export` writes diagnostic item templates.
+- The equipment website saves team proposals. They still need to be applied to
+  server configuration; saving a proposal does not change Minecraft directly.
+
+Sync runs on startup and item/config reloads, with debouncing. It is not a periodic
+player/inventory scan. Only changed files are rewritten. The batch is prepared
+before writing, backed up under `sync-backups/`, and written atomically. File IO
+runs off the server thread. ExcellentCrates is reloaded once after changed rewards
+are saved. Concurrent edits abort the batch; failed writes restore original files
+where safe and produce a console error.
+
+Each reward must survive a serialization/deserialization round trip before the
+batch is published. Late dependency initialization receives at most four retries
+(5, 15, 30 and 60 seconds); invalid batches never partially replace rewards.
+
+## Current crate rules
+
+- Imperial Drakegoat: **Protection VI** on all four armor pieces. Other configured
+  Imperial crate enchantments are retained.
+- Cursed Archivist equipment: no preset vanilla or AdvancedEnchantments bonuses.
+- Other sets retain their configured crate enchantments.
+- Base damage lore is labeled before enchantment bonuses.
+
+Drop weights, filler rewards, keys, milestone thresholds and player progress are
+outside the equipment sync writes. Already-issued player items are not migrated
+or stripped of player-added enchantments by this feature.
+
+## Build
+
+Use JDK 25 to read Minecraft 26.2 APIs; source is compiled with `--release 21`.
+Supply Paper 26.2 and its API libraries, ItemsAdder 5.0.0-beta-5, ExcellentCrates
+7.2.0, nightcore 2.16.7 and AdvancedEnchantments 9.24.15. Dependency JARs are not
+redistributed here.
+
+```powershell
+.\build.ps1 -DependencyDirectory 'C:\path\to\dependency-jars'
+```
+
+Install the JAR from `artifacts/`, retaining the existing plugin data folder and
+progress file. Review configuration and stat-source mappings, back up first, and
+restart the backend when replacing the JAR. Keep only one active plugin JAR.
+
+## Archive history
+
+The December 5 archive, old JAR, recovered source and historical patches remain in
+`ARCHIVE-MANIFEST.json`, `ARCHIVE-README.md`, `recovered-live-source/`,
+`source-history/` and `recovery-scripts/`. They are historical references, not
+current compilation inputs. Existing licenses and notices continue to apply.

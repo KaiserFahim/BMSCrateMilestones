@@ -1,3 +1,8 @@
 # Live configuration examples
 
-Read from BMS New on 5 December 2026. Credentials are replaced with placeholders; runtime data and player records are excluded. YAML comments/formatting were normalized during redaction. Configure credentials locally before use.
+Updated for BMS New on 8 December 2026. Includes automatic equipment sync,
+crate model-to-stat-source mappings, Imperial armor Protection VI and the cleared
+Cursed Archivist equipment enchantments.
+
+Contains no player progress, database, API credentials or signed URLs. Review
+item IDs and crate profiles before using it on a different server.
