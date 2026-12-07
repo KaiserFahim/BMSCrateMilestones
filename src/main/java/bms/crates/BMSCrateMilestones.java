@@ -162,7 +162,9 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
       for(int step:steps(id)) {
         ItemStack r=reward(id,step);
         String title=r.getItemMeta().hasDisplayName()?r.getItemMeta().getDisplayName():r.getType().name();
-        inv.setItem(slots[index++],icon(r,title,List.of("§7PT: §e"+step+" openings","§7Your progress: §f"+count+" / "+step,claimed.contains(step)?"§aClaimed":count>=step?"§eReady — free inventory space":"§cLocked","§7Bonus reward; does not replace your roll.")));
+        List<String> details=new ArrayList<>(r.getItemMeta().getLore()==null?List.of():r.getItemMeta().getLore());
+        details.add("");details.addAll(List.of("§7PT: §e"+step+" openings","§7Your progress: §f"+count+" / "+step,claimed.contains(step)?"§aClaimed":count>=step?"§eReady — free inventory space":"§cLocked","§7Bonus reward; does not replace your roll."));
+        inv.setItem(slots[index++],icon(r,title,details));
       }
       inv.setItem(37,icon(new ItemStack(Material.ARROW),"§eAll Pity Rewards",List.of("§7View all crates")));
       inv.setItem(43,icon(new ItemStack(Material.CHEST),"§6Crate Rewards",List.of("§7Return to this crate's reward preview")));
@@ -197,6 +199,7 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
       reloadConfig();equipmentSync.request("crate config reload",true);sender.sendMessage("BMS PT configuration reloaded; player progress preserved.");return true;
     }
     if(args.length>0&&args[0].equalsIgnoreCase("sync")&&sender.hasPermission("bmscrates.admin")){equipmentSync.request("manual sync",true);sender.sendMessage("Crate equipment sync scheduled; see console for verified result.");return true;}
+    if(args.length>0&&args[0].equalsIgnoreCase("verify")&&sender.hasPermission("bmscrates.admin")){try{sender.sendMessage("Live crate verification OK: "+equipmentSync.verifyLoaded()+" rewards.");}catch(Exception e){sender.sendMessage("Live crate verification FAILED: "+e.getMessage());getLogger().log(java.util.logging.Level.SEVERE,"Live crate verification failed",e);}return true;}
     if(args.length>0&&args[0].equalsIgnoreCase("export")&&sender.hasPermission("bmscrates.admin")){
       try {
         YamlConfiguration out=new YamlConfiguration();int count=0;
@@ -222,7 +225,7 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
     if(args.length>0&&args[0].equalsIgnoreCase("status")&&sender.hasPermission("bmscrates.admin")){
       sender.sendMessage(ledger.saveToString());return true;
     }
-    sender.sendMessage("/bmscrateadmin audit | export | status | reload | sync");
+    sender.sendMessage("/bmscrateadmin audit | export | status | reload | sync | verify");
     return true;
   }
 }

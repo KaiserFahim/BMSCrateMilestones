@@ -989,169 +989,401 @@ gear:
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Respiration III'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fAquatic I'
+    - '&7  Breathe underwater while equipped.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Armor &f+9'
     - '&8▪ &7Armor Toughness &f+7'
     - '&8▪ &7Knockback Resistance &f27.5%'
     - '&8▪ &7Durability &f1096'
     sync-stats: true
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+      respiration: 3
+    custom-enchants:
+      aquatic: 1
   cursed_archivist_cursed_archivist_chestplate:
     item: bms_cursed_archivist:cursed_archivist_chestplate
     name: '&d&lCursed Archivist Chestplate'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Armor &f+14'
     - '&8▪ &7Armor Toughness &f+7'
     - '&8▪ &7Knockback Resistance &f27.5%'
     - '&8▪ &7Durability &f1594'
     sync-stats: true
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      armored: 2
   cursed_archivist_cursed_archivist_leggings:
     item: bms_cursed_archivist:cursed_archivist_leggings
     name: '&d&lCursed Archivist Leggings'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fArmored II'
+    - '&7  Chance to reduce damage from enemy swords.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Armor &f+12'
     - '&8▪ &7Armor Toughness &f+7'
     - '&8▪ &7Knockback Resistance &f27.5%'
     - '&8▪ &7Durability &f1494'
     sync-stats: true
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      armored: 2
   cursed_archivist_cursed_archivist_boots:
     item: bms_cursed_archivist:cursed_archivist_boots
     name: '&d&lCursed Archivist Boots'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Protection V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Feather Falling IV'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fGears I'
+    - '&7  Speed I while equipped.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Armor &f+9'
     - '&8▪ &7Armor Toughness &f+7'
     - '&8▪ &7Knockback Resistance &f27.5%'
     - '&8▪ &7Durability &f1295'
     sync-stats: true
+    enchants:
+      protection: 5
+      unbreaking: 6
+      mending: 1
+      feather_falling: 4
+    custom-enchants:
+      gears: 1
   cursed_archivist_cursed_archivist_sword:
     item: bms_cursed_archivist:cursed_archivist_sword
     name: '&d&lCursed Archivist Sword'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Sharpness VI'
+    - '&7Unbreaking VI'
+    - '&7Looting III'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fCritical II'
+    - '&7  Critical hits can deal extra damage.'
+    - '&d▸ &fRebound I'
+    - '&7  Chance to recover health after a kill.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Melee Damage &f16 HP &8(before enchants)'
     - '&8▪ &7Durability &f5468'
     sync-stats: true
+    enchants:
+      sharpness: 6
+      unbreaking: 6
+      looting: 3
+      mending: 1
+    custom-enchants:
+      critical: 2
+      rebound: 1
   cursed_archivist_cursed_archivist_axe:
     item: bms_cursed_archivist:cursed_archivist_axe
     name: '&d&lCursed Archivist Axe'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Sharpness VI'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fTimber II'
+    - '&7  Chance to fell a tree with one chop.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Melee Damage &f18 HP &8(before enchants)'
     - '&8▪ &7Durability &f5468'
     sync-stats: true
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+      sharpness: 6
+    custom-enchants:
+      timber: 2
   cursed_archivist_cursed_archivist_pickaxe:
     item: bms_cursed_archivist:cursed_archivist_pickaxe
     name: '&d&lCursed Archivist Pickaxe'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - '&7Fortune III'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fExperience II'
+    - '&7  Chance for extra experience from ores.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Melee Damage &f13 HP &8(before enchants)'
     - '&8▪ &7Durability &f5468'
     sync-stats: true
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+      fortune: 3
+    custom-enchants:
+      experience: 2
   cursed_archivist_cursed_archivist_shovel:
     item: bms_cursed_archivist:cursed_archivist_shovel
     name: '&d&lCursed Archivist Shovel'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
     - ''
     - '&8▪ &7Melee Damage &f13.5 HP &8(before enchants)'
     - '&8▪ &7Durability &f5468'
     sync-stats: true
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
   cursed_archivist_cursed_archivist_hoe:
     item: bms_cursed_archivist:cursed_archivist_hoe
     name: '&d&lCursed Archivist Hoe'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Efficiency VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
     - ''
     - '&8▪ &7Melee Damage &f10 HP &8(before enchants)'
     - '&8▪ &7Durability &f5468'
     sync-stats: true
+    enchants:
+      efficiency: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
   cursed_archivist_cursed_archivist_spear:
     item: bms_cursed_archivist:cursed_archivist_spear
     name: '&d&lCursed Archivist Spear'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
     - ''
     - '&8▪ &7Melee Damage &f13 HP &8(before enchants)'
     - '&8▪ &7Durability &f5468'
     sync-stats: true
+    enchants:
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
   cursed_archivist_cursed_archivist_bow:
     item: bms_cursed_archivist:cursed_archivist_bow
     name: '&d&lCursed Archivist Bow'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Power VI'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Durability &f1034'
     sync-stats: true
+    enchants:
+      power: 6
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      piercing: 2
   cursed_archivist_cursed_archivist_crossbow:
     item: bms_cursed_archivist:cursed_archivist_crossbow
     name: '&d&lCursed Archivist Crossbow'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Quick Charge III'
+    - '&7Piercing IV'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fPiercing II'
+    - '&7  Shots can inflict extra damage.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Durability &f1252'
     sync-stats: true
+    enchants:
+      quick_charge: 3
+      piercing: 4
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      piercing: 2
   cursed_archivist_cursed_archivist_shield:
     item: bms_cursed_archivist:cursed_archivist_shield
     name: '&d&lCursed Archivist Shield'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
     - ''
     - '&8▪ &7Durability &f905'
     sync-stats: true
+    enchants:
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
   cursed_archivist_cursed_archivist_fishingrod:
     item: bms_cursed_archivist:cursed_archivist_fishingrod
     name: '&d&lCursed Archivist Fishing Rod'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Luck Of The Sea III'
+    - '&7Lure III'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8── &d✦ Enchantments &8──'
+    - '&d▸ &fBait I'
+    - '&7  Chance to receive double fishing drops.'
+    - ''
+    - '&8────────────────────'
     - ''
     - '&8▪ &7Durability &f172'
     sync-stats: true
+    enchants:
+      luck_of_the_sea: 3
+      lure: 3
+      unbreaking: 6
+      mending: 1
+    custom-enchants:
+      bait: 1
   cursed_archivist_cursed_archivist_mace:
     item: bms_cursed_archivist:cursed_archivist_mace
     name: '&d&lCursed Archivist Mace'
     lore:
     - '&8Forbidden Codex Collection'
     - '&8────────────────────'
+    - '&7Density V'
+    - '&7Unbreaking VI'
+    - '&7Mending I'
+    - ''
     - '&d&lLEGENDARY'
+    - ''
+    - '&8──────── ✦ ────────'
     - ''
     - '&8▪ &7Melee Damage &f14 HP &8(before enchants)'
     - '&8▪ &7Durability &f1346'
     sync-stats: true
+    enchants:
+      density: 5
+      unbreaking: 6
+      mending: 1
+    custom-enchants: {}
   cursed_archivist_cursed_archivist_wings:
     item: bms_cursed_archivist:cursed_archivist_wings
     name: '&d&lCursed Archivist Wings'

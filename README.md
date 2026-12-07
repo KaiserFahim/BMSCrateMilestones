@@ -1,6 +1,6 @@
 # BMSCrateMilestones
 
-Version **1.2.0-equipment-sync**, updated 8 December 2026 for BMS New.
+Version **1.2.1-crate-preview**, updated 8 December 2026 for BMS New.
 
 The plugin tracks crate-opening milestones and gives persistent, once-per-player
 collection rewards. Equipment rewards and their ExcellentCrates previews now
@@ -26,14 +26,21 @@ override from live configuration does not resurrect it from bundled defaults.
   `/bmscrateadmin reload`. This reloads configuration and schedules a sync.
 - `/bmscrateadmin sync` forces a refresh; `/bmscrateadmin audit` checks milestone
   reward definitions; `/bmscrateadmin export` writes diagnostic item templates.
+- `/bmscrateadmin verify` validates the currently loaded ExcellentCrates reward items, preview icons and rendered descriptions against the current equipment builder.
 - The equipment website saves team proposals. They still need to be applied to
   server configuration; saving a proposal does not change Minecraft directly.
+
+These are in-game administrator commands and do not restart the backend. Normal
+stat/preset configuration edits use reload/sync; replacing Java plugin code/JARs
+still requires a restart. Close and reopen an already-open crate/Pity menu after
+a refresh so the client receives the new hover text.
 
 Sync runs on startup and item/config reloads, with debouncing. It is not a periodic
 player/inventory scan. Only changed files are rewritten. The batch is prepared
 before writing, backed up under `sync-backups/`, and written atomically. File IO
-runs off the server thread. ExcellentCrates is reloaded once after changed rewards
-are saved. Concurrent edits abort the batch; failed writes restore original files
+runs off the server thread. ExcellentCrates is reloaded directly through its plugin API after changed rewards
+are saved, avoiding command alias ambiguity. The loaded rewards are then verified.
+Pity Reward tooltips retain item descriptions and append milestone progress. Concurrent edits abort the batch; failed writes restore original files
 where safe and produce a console error.
 
 Each reward must survive a serialization/deserialization round trip before the
@@ -44,7 +51,7 @@ batch is published. Late dependency initialization receives at most four retries
 
 - Imperial Drakegoat: **Protection VI** on all four armor pieces. Other configured
   Imperial crate enchantments are retained.
-- Cursed Archivist equipment: no preset vanilla or AdvancedEnchantments bonuses.
+- Cursed Archivist: original vanilla and AdvancedEnchantments presets restored on crate/milestone versions only. Base ItemsAdder definitions remain unenchanted.
 - Other sets retain their configured crate enchantments.
 - Base damage lore is labeled before enchantment bonuses.
 

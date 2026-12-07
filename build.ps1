@@ -20,7 +20,9 @@ $taskArgFile = Join-Path $taskBuild 'javac.args'
 & (Join-Path $JavaHome 'bin\javac.exe') ('@'+$taskArgFile)
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 Copy-Item -Path (Join-Path $taskRoot 'src\main\resources\*') -Destination $taskClasses -Recurse -Force
-$taskJar = Join-Path $taskBuild 'BMSCrateMilestones-1.2.0-equipment-sync.jar'
+$taskVersionLine = (Select-String -LiteralPath (Join-Path $taskRoot 'src\main\resources\plugin.yml') -Pattern '^version:\s*(.+)$').Matches.Groups[1].Value.Trim()
+$taskVersion = $taskVersionLine.Trim("'").Trim('"')
+$taskJar = Join-Path $taskBuild ('BMSCrateMilestones-'+$taskVersion+'.jar')
 & (Join-Path $JavaHome 'bin\jar.exe') --create --file $taskJar -C $taskClasses .
 if ($LASTEXITCODE -ne 0) { throw 'JAR creation failed.' }
 Write-Output $taskJar

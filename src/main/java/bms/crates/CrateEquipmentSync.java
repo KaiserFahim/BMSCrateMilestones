@@ -14,6 +14,10 @@ import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitTask;
 import su.nightexpress.nightcore.util.ItemTag;
+import su.nightexpress.excellentcrates.ExcellentCratesPlugin;
+import su.nightexpress.excellentcrates.api.ExcellentCratesAPI;
+import su.nightexpress.excellentcrates.api.reward.items.RewardItemsComponent;
+import su.nightexpress.engine.id.Identifier;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -105,6 +109,46 @@ final class CrateEquipmentSync implements Listener {
   }
 
   private record Change(Path file,byte[] before,byte[] after) {}
+  int verifyLoaded(){
+    ExcellentCratesAPI api=Bukkit.getServicesManager().load(ExcellentCratesAPI.class);
+    if(api==null)throw new IllegalStateException("ExcellentCrates API is not registered");
+    var rewards=api.getRewardAPI().orElseThrow();int count=0;
+    Path root=Bukkit.getPluginManager().getPlugin("ExcellentCrates").getDataFolder().toPath().resolve("objects/reward").toAbsolutePath().normalize();
+    var gear=plugin.getConfig().getConfigurationSection("gear");var crates=plugin.getConfig().getConfigurationSection("crates");
+    for(String key:gear.getKeys(false)){
+      if(!gear.getBoolean(key+".sync-stats",false))continue;
+      ItemStack expected=plugin.gear(key);
+      for(String crate:crates.getKeys(false)){
+        if(!Files.exists(safeFile(root,crate,key)))continue;
+        var reward=rewards.getReward(new Identifier(crate),new Identifier(key));
+        if(reward==null)throw new IllegalStateException("Missing loaded reward: "+crate+"/"+key);
+        ItemStack icon=reward.getPreview().getIcon().getItemStack();
+        if(icon==null||!icon.isSimilar(expected)||icon.getAmount()!=expected.getAmount())throw new IllegalStateException("Stale loaded preview: "+crate+"/"+key);
+        boolean actualItems=false;
+        for(var component:reward.getComponents().values())if(component instanceof RewardItemsComponent items){
+          if(items.getItems().size()!=1)throw new IllegalStateException("Unexpected loaded item count: "+key);
+          ItemStack actual=items.getItems().getFirst().getItemStack();
+          if(actual==null||!actual.isSimilar(expected)||actual.getAmount()!=expected.getAmount())throw new IllegalStateException("Stale loaded delivered item: "+key);
+          actualItems=true;
+        }
+        if(!actualItems)throw new IllegalStateException("No loaded item reward component: "+key);
+        ItemStack display=rewards.getView().createDisplayItem(reward);
+        String visible=String.join("\n",display.getItemMeta().getLore()==null?List.of():display.getItemMeta().getLore());
+        visible=org.bukkit.ChatColor.stripColor(visible);
+        for(String line:expected.getItemMeta().getLore()){
+          String plain=org.bukkit.ChatColor.stripColor(line).trim();
+          if(!plain.isBlank()&&!visible.contains(plain))throw new IllegalStateException("Reward description hidden in rendered preview: "+key+" / "+plain);
+        }
+        count++;
+      }
+    }
+    plugin.getLogger().info("Live crate verification OK: "+count+" loaded rewards, delivered items and rendered descriptions.");return count;
+  }
+  private void reloadExcellentCrates(){
+    var core=Bukkit.getPluginManager().getPlugin("ExcellentCrates");
+    if(!(core instanceof ExcellentCratesPlugin crates))throw new IllegalStateException("Unsupported ExcellentCrates plugin class");
+    crates.reload();
+  }
   private static Path safeFile(Path root,String crate,String key){
     if(!crate.matches("[a-z0-9_]+")||!key.matches("[a-z0-9_]+"))throw new IllegalArgumentException("Unsafe crate/profile ID");
     Path file=root.resolve(crate).resolve(key+".yml").normalize();
@@ -182,11 +226,11 @@ final class CrateEquipmentSync implements Listener {
       }
       Bukkit.getScheduler().runTask(plugin,()->{
         try{
-          if(changes.stream().anyMatch(c->c.file.toString().contains("ExcellentCrates"))){
-            if(!Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"crates reload"))throw new IllegalStateException("ExcellentCrates reload command rejected");
-          }
+          boolean reload=changes.stream().anyMatch(c->c.file.toString().contains("ExcellentCrates"));
+          if(reload)reloadExcellentCrates();
+          try{verifyLoaded();}catch(IllegalStateException stale){if(reload)throw stale;reloadExcellentCrates();verifyLoaded();}
           plugin.getLogger().info("Equipment sync OK: "+templates+" templates, "+rewards+" crate rewards, "+changes.size()+" changed files; "+reason+". Keys, probabilities and milestone progress unchanged.");
-        }catch(Exception e){plugin.getLogger().log(java.util.logging.Level.SEVERE,"Equipment files saved but crate reload failed; use /crates reload",e);}finally{finished();}
+        }catch(Exception e){plugin.getLogger().log(java.util.logging.Level.SEVERE,"Equipment files saved but live crate verification failed; use /ecrates reload and /bmscrateadmin verify",e);}finally{finished();}
       });
     }catch(Exception e){
       for(Change c:written)try{

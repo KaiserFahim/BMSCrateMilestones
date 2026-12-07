@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0-equipment-sync",
+  "version": "1.2.1-crate-preview",
   "local_date": "2026-12-08",
-  "jar_sha256": "e2bdf52a2d61e3bbd7e25534ba8446325237a06253a9f9d9b8ba4937a3f7f66a",
+  "jar_sha256": "bb2feaa764f715da726bce620c986ca675c90bd88ef3be26d08ebb215d97c9ed",
   "compiler": "OpenJDK 25.0.2",
   "release": 21,
   "dependencies": {
@@ -11,5 +11,5 @@
     "nightcore": "2.16.7",
     "AdvancedEnchantments": "9.24.15"
   },
-  "rebuild_check": "Every deployed class and resource matched an independent build using build.ps1."
+  "rebuild_check": "Every deployed class and resource matched the independent build.ps1 build."
 }

@@ -1,5 +1,5 @@
 name: BMSCrateMilestones
-version: 1.2.0-equipment-sync
+version: 1.2.1-crate-preview
 main: bms.crates.BMSCrateMilestones
 api-version: '1.21'
 depend:
