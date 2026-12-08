@@ -3,10 +3,10 @@ bms_crate_abilities-layout:
   elements:
     crate_cooldowns:
       asset: bms_crate_abilities
-      align: left
+      align: right
       position:
         x: 0
         y: 100
       offset:
-        x: 10
+        x: 16
         y: -30

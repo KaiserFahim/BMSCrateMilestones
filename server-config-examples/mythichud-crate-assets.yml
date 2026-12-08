@@ -16,14 +16,15 @@ bms_crate_abilities:
       - placeholder{ph=%bmscrate_slot1_type%;v=sword} true texture assets/bms_crate_abilities/sword
       - placeholder{ph=%bmscrate_slot1_type%;v=bow} true texture assets/bms_crate_abilities/bow
       - placeholder{ph=%bmscrate_slot1_type%;v=lock} true texture assets/bms_crate_abilities/lock
+      align: right
     name_1:
       text: <white>%bmscrate_slot1_name%
       font: default
       scale: 0.65
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -2
       conditions: &id001
       - placeholder{ph=%bmscrate_slot1_active%;v=true} true hide
@@ -31,10 +32,10 @@ bms_crate_abilities:
       text: '%bmscrate_slot1_state%'
       font: default
       scale: 0.7
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -10
       conditions: *id001
     icon_2:
@@ -51,14 +52,15 @@ bms_crate_abilities:
       - placeholder{ph=%bmscrate_slot2_type%;v=sword} true texture assets/bms_crate_abilities/sword
       - placeholder{ph=%bmscrate_slot2_type%;v=bow} true texture assets/bms_crate_abilities/bow
       - placeholder{ph=%bmscrate_slot2_type%;v=lock} true texture assets/bms_crate_abilities/lock
+      align: right
     name_2:
       text: <white>%bmscrate_slot2_name%
       font: default
       scale: 0.65
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -24
       conditions: &id002
       - placeholder{ph=%bmscrate_slot2_active%;v=true} true hide
@@ -66,10 +68,10 @@ bms_crate_abilities:
       text: '%bmscrate_slot2_state%'
       font: default
       scale: 0.7
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -32
       conditions: *id002
     icon_3:
@@ -86,14 +88,15 @@ bms_crate_abilities:
       - placeholder{ph=%bmscrate_slot3_type%;v=sword} true texture assets/bms_crate_abilities/sword
       - placeholder{ph=%bmscrate_slot3_type%;v=bow} true texture assets/bms_crate_abilities/bow
       - placeholder{ph=%bmscrate_slot3_type%;v=lock} true texture assets/bms_crate_abilities/lock
+      align: right
     name_3:
       text: <white>%bmscrate_slot3_name%
       font: default
       scale: 0.65
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -46
       conditions: &id003
       - placeholder{ph=%bmscrate_slot3_active%;v=true} true hide
@@ -101,10 +104,10 @@ bms_crate_abilities:
       text: '%bmscrate_slot3_state%'
       font: default
       scale: 0.7
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -54
       conditions: *id003
     icon_4:
@@ -121,14 +124,15 @@ bms_crate_abilities:
       - placeholder{ph=%bmscrate_slot4_type%;v=sword} true texture assets/bms_crate_abilities/sword
       - placeholder{ph=%bmscrate_slot4_type%;v=bow} true texture assets/bms_crate_abilities/bow
       - placeholder{ph=%bmscrate_slot4_type%;v=lock} true texture assets/bms_crate_abilities/lock
+      align: right
     name_4:
       text: <white>%bmscrate_slot4_name%
       font: default
       scale: 0.65
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -68
       conditions: &id004
       - placeholder{ph=%bmscrate_slot4_active%;v=true} true hide
@@ -136,10 +140,10 @@ bms_crate_abilities:
       text: '%bmscrate_slot4_state%'
       font: default
       scale: 0.7
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -76
       conditions: *id004
     icon_5:
@@ -156,14 +160,15 @@ bms_crate_abilities:
       - placeholder{ph=%bmscrate_slot5_type%;v=sword} true texture assets/bms_crate_abilities/sword
       - placeholder{ph=%bmscrate_slot5_type%;v=bow} true texture assets/bms_crate_abilities/bow
       - placeholder{ph=%bmscrate_slot5_type%;v=lock} true texture assets/bms_crate_abilities/lock
+      align: right
     name_5:
       text: <white>%bmscrate_slot5_name%
       font: default
       scale: 0.65
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -90
       conditions: &id005
       - placeholder{ph=%bmscrate_slot5_active%;v=true} true hide
@@ -171,10 +176,10 @@ bms_crate_abilities:
       text: '%bmscrate_slot5_state%'
       font: default
       scale: 0.7
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -98
       conditions: *id005
     icon_6:
@@ -191,14 +196,15 @@ bms_crate_abilities:
       - placeholder{ph=%bmscrate_slot6_type%;v=sword} true texture assets/bms_crate_abilities/sword
       - placeholder{ph=%bmscrate_slot6_type%;v=bow} true texture assets/bms_crate_abilities/bow
       - placeholder{ph=%bmscrate_slot6_type%;v=lock} true texture assets/bms_crate_abilities/lock
+      align: right
     name_6:
       text: <white>%bmscrate_slot6_name%
       font: default
       scale: 0.65
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -112
       conditions: &id006
       - placeholder{ph=%bmscrate_slot6_active%;v=true} true hide
@@ -206,9 +212,9 @@ bms_crate_abilities:
       text: '%bmscrate_slot6_state%'
       font: default
       scale: 0.7
-      align: left
+      align: right
       outlined: true
       offset:
-        x: 23
+        x: 26
         y: -120
       conditions: *id006

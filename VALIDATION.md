@@ -62,3 +62,10 @@ Final production pack/reload results are recorded after installation below.
 - Finalized PackSquash output was downloaded and inspected: all 25 ability glyphs
   exist in the packaged font providers, and compiled MythicHUD fonts are present.
   Client rendering was not visually inspected on a production Minecraft client.
+
+## HUD alignment correction
+
+Corrected element and layer alignment to extend rightward; added screen inset and
+icon-to-text spacing. Applied using `/hud reload` with no server restart. The
+owner-provided Minecraft screenshot confirms readable labels/timers beside icons
+without left-edge clipping. Existing ForcePack art and cooldown rules are retained.

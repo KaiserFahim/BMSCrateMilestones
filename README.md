@@ -199,7 +199,7 @@ active timed penalties remain visible after unequipping, matching their mechanic
 - `/bmscrateadmin reload` applies lore/HUD switches and synchronizes fresh rewards.
 - Position/size: `MythicHUD/layouts/bms_crate_abilities-layout.yml` and
   `MythicHUD/hud_assets/hud/bms_crate_abilities.yml`. Defaults: upper-left origin,
-  x +10, y -30, small 18px icon frames; use `/hud reload` after asset changes,
+  x +16, y -30, small 18px icon frames; use `/hud reload` after asset changes,
   then `/iazip` to merge the new HUD and ItemsAdder font assets into the client pack.
 - Players need the updated server resource pack. Already-issued physical items
   keep their old lore; reopening crates or using the admin give commands obtains
@@ -212,3 +212,8 @@ The bundled server presentation configs require their corresponding font/icon
 assets, installed on BMS New. New badge art uses original code-native pixel glyphs
 in the supplied Stitch visual style; purchased pack files and rank configurations
 are not included in the public source archive.
+
+HUD horizontal alignment: this installed MythicHUD version uses `right` to extend
+content rightward from the anchor. Icons start at x +16; labels at x +42, leaving
+an 8px gap. Changing horizontal alignment/spacing applies via `/hud reload`; no
+new pack download is needed when the existing fonts/textures remain unchanged.
