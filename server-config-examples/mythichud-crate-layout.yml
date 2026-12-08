@@ -1,0 +1,12 @@
+bms_crate_abilities-layout:
+  update-interval: 10
+  elements:
+    crate_cooldowns:
+      asset: bms_crate_abilities
+      align: left
+      position:
+        x: 0
+        y: 100
+      offset:
+        x: 10
+        y: -30

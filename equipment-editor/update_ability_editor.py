@@ -1,5 +1,5 @@
 import pathlib,json,yaml,shutil,re,os
-root=pathlib.Path(r'G:\BMS-Claude\reports\equipment-balance');out=pathlib.Path(pathlib.Path('work/crate-abilities-output.txt').read_text());repo=pathlib.Path('work/BMSCrateMilestones-repo')
+root=pathlib.Path(r'G:\BMS-Claude\reports\equipment-balance');out=pathlib.Path(pathlib.Path('work/crate-lore-hud-output.txt').read_text());repo=pathlib.Path('work/BMSCrateMilestones-repo')
 for name in ['data.json','index.html']:shutil.copy2(root/name,out/('editor.before.'+name))
 data=json.loads((root/'data.json').read_text(encoding='utf-8'));cfg=yaml.safe_load((repo/'src/main/resources/abilities.yml').read_bytes())
 text=(repo/'src/main/java/bms/crates/CrateAbilities.java').read_text(encoding='utf-8')
@@ -31,7 +31,7 @@ for row in data['items']:
  row['crate_ability_settings_file']='/plugins/BMSCrateMilestones/abilities.yml';row['crate_admin_command']=f'/bmscrateadmin give <player> {s} {piece}'
  row['notes'].insert(0,'Crate-only abilities: '+(' | '.join(a['name']+': '+a['description'] for a in abilities) or 'No standalone ability for this equipment type.'))
  updated+=1
-data['crate_ability_settings']=cfg;data['crate_ability_version']='1.3.0-crate-abilities'
+data['crate_ability_settings']=cfg;data['crate_ability_version']='1.3.1-compact-lore-hud'
 data['notes'].insert(0,'Crate abilities are live. Comparison ability settings are shared proposals, not live edits. Fraction values use 0.20 = 20%. Reload live settings with /bmscrateadmin reload; each ability has an enabled switch in abilities.yml. Existing team edits are preserved.')
 tmp=root/'data.json.tmp';tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');os.replace(tmp,root/'data.json')
 print(f'Updated ability metadata for {updated} equipment rows; team database untouched.')

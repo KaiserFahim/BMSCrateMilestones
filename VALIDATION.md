@@ -1,6 +1,6 @@
 # Validation — 8 December 2026
 
-Version: `1.3.0-crate-abilities`.
+Version: `1.3.1-compact-lore-hud`.
 
 - 22 deterministic assertions cover damage math, equipment identity, healing caps,
   native resurrection selection and persistent independent state deadlines.
@@ -38,3 +38,27 @@ actual dungeon encounters were not run with production players.
   bounded retry completed successfully before final verification.
 - Website comparison input and both exports passed browser validation. Existing
   Imperial Protection VI and restored Cursed crate presets still display correctly.
+
+## Compact presentation validation
+
+All prior gameplay scenarios passed again. Added a real-Paper scenario checking
+wrapped lore lengths, separate Blessing/Second Life timers, and HUD removal after
+equipment removal. Editor input/copy checks passed with no shared-database writes.
+Final production pack/reload results are recorded after installation below.
+
+- BMS New loaded 1.3.1 and registered the bmscrate expansion. Supported MythicHUD
+  1.3.5 `/hud reload` regenerated its pack successfully (newer docs' `reload all`
+  syntax is not supported by this installed version).
+- Verified all 72 generated templates against the pre-update backups: gameplay
+  settings, enchantments, durability, names/models and attribute semantics match.
+  ItemsAdder regenerated modifier IDs on reload; those IDs were normalized for
+  comparison, without ignoring modifier values, operations, types or slots.
+- 74 ability-badge lore lines use the 25 explicitly registered font glyphs.
+- Live ExcellentCrates API verification passed for all 72 loaded rewards and
+  previews. Audit passed for 5 crates and 77 milestone rewards.
+- An audit requested too early during asynchronous AE initialization failed; the
+  bounded readiness retry and final audit both completed successfully afterward.
+
+- Finalized PackSquash output was downloaded and inspected: all 25 ability glyphs
+  exist in the packaged font providers, and compiled MythicHUD fonts are present.
+  Client rendering was not visually inspected on a production Minecraft client.

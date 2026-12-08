@@ -323,3 +323,35 @@ profiles:
   dark_metal_dark_metal_fishingrod:
     set: dark_lord
     piece: fishingrod
+presentation:
+  stitch-names: true
+  description-width: 34
+  glyphs:
+    wyrmguard: 
+    hunters-vulnerability: 
+    umbral-precision: 
+    last-dominion: 
+    broken-concentration: 
+    shadows-fragility: 
+    astral-aegis: 
+    aegis-fracture: 
+    forbidden-knowledge: 
+    sanguine-covenant: 
+    forbidden-dependency: 
+    sovereign-guard: 
+    turtles-last-stand: 
+    sovereigns-commitment: 
+    sovereign-second-life: 
+    dragonrend: 
+    shieldforge: 
+    final-annotation: 
+    blinding-script: 
+    imperial-verdict: 
+    sovereigns-fury: 
+    dark-resonance: 
+    thunderstrike: 
+    sovereign-blessing: 
+    sovereigns-curse: 
+hud:
+  enabled: true
+  update-period-ticks: 10

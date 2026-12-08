@@ -1,5 +1,13 @@
 # Changes
 
+## 1.3.1-compact-lore-hud — 8 December 2026
+
+- Compact stitched ability-name badges and wrapped second-line descriptions.
+- Hide duplicate vanilla attribute tooltip while retaining crate stat summaries.
+- Add cached optional PlaceholderAPI cooldown snapshots and upper-left MythicHUD
+  rows, with independent resurrection timers and active penalty timers.
+- Preserve all 1.3.0 gameplay rules and extend Paper tests for presentation/HUD.
+
 ## 1.3.0-crate-abilities — 8 December 2026
 
 - Add approved five-set crate abilities, drawbacks, independent Imperial native

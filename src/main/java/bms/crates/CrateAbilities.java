@@ -34,6 +34,7 @@ final class CrateAbilities implements Listener,AutoCloseable {
   private final Map<UUID,Dot> dots=new HashMap<>();
   private final Map<UUID,Combo> combos=new HashMap<>();
   private final Map<UUID,AttackCharge> attackCharges=new HashMap<>();
+  private final java.util.concurrent.ConcurrentHashMap<UUID,Map<String,String>> hud=new java.util.concurrent.ConcurrentHashMap<>();
   private final Map<UUID,OwnedAbsorption> absorption=new HashMap<>();
   private final IdentityHashMap<EntityDamageEvent,Hit> hits=new IdentityHashMap<>();
   private final IdentityHashMap<EntityResurrectEvent,Resurrection> resurrections=new IdentityHashMap<>();
@@ -103,13 +104,32 @@ final class CrateAbilities implements Listener,AutoCloseable {
     if(!rules.isConfigurationSection("profiles."+key))return item;
     ItemMeta meta=item.getItemMeta();meta.getPersistentDataContainer().set(provenance,PersistentDataType.STRING,key);
     List<String> lore=new ArrayList<>(meta.getLore()==null?List.of():meta.getLore());
-    List<String> extra=description(key);if(!extra.isEmpty()){lore.add("");lore.add("§6§lCRATE SET ABILITIES");lore.addAll(extra);}
+    List<String> extra=description(key);if(!extra.isEmpty()){lore.add("");lore.add("§6§lABILITIES");lore.addAll(extra);}
+    if(rules.getBoolean("presentation.hide-duplicate-attributes",true))meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
     meta.setLore(lore);item.setItemMeta(meta);return item;
   }
   private static String f(double n){return java.math.BigDecimal.valueOf(n).setScale(5,java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();}
   private String pct(String s,String a,String k){return f(n(s,a,k)*100)+"%";}
   private String sec(String s,String a,String k){return f(n(s,a,k))+"s";}
-  private void line(List<String> l,String s,String a,String name,String text){if(on(s,a))l.add("§e"+name+" §7"+text);}
+  private void line(List<String> l,String s,String a,String name,String text){
+    if(!on(s,a))return;
+    String glyph=rules.getBoolean("presentation.stitch-names",true)?rules.getString("presentation.glyphs."+a,""):"";
+    l.add(glyph.isBlank()?"§e"+name:"§f"+glyph);
+    String compact=switch(a){
+      case "sovereign-guard"->"4/4: -"+pct(s,a,"reduction")+" damage (all sources).";
+      case "turtles-last-stand"->"4/4: below "+pct(s,a,"health-threshold")+" HP: Turtle "+sec(s,a,"duration-seconds")+". CD "+sec(s,a,"cooldown-seconds")+".";
+      case "sovereigns-commitment"->"After Turtle: no pearls "+sec(s,a,"duration-seconds")+".";
+      case "sovereign-second-life"->"4/4 + shield: full-HP revive. 4 gold hearts; CD "+sec(s,a,"cooldown-seconds")+".";
+      case "sovereign-blessing"->"4/4 + shield: Totem revive first. 4 gold hearts; CD "+sec(s,a,"cooldown-seconds")+".";
+      case "sovereigns-curse"->"After either revive: no normal Totems "+sec(IMPERIAL,a,"duration-seconds")+".";
+      case "hunters-vulnerability"->"4/4: hit = Hunted/glow "+sec(s,a,"duration-seconds")+". +"+pct(s,a,"player-damage-extra")+" player damage while Hunted.";
+      case "sanguine-covenant"->"4/4: heal "+pct(s,a,"healing-fraction")+" of actual damage dealt.";
+      case "final-annotation"->"4/4 + sword: "+f(n(s,a,"hits"))+" charged hits, same foe in "+sec(s,a,"window-seconds")+": +"+f(n(s,a,"bonus-damage-hp"))+" HP damage. CD "+sec(s,a,"cooldown-seconds")+".";
+      default->text.replace("Sword only: charged hits, ","Sword: charged hit, ").replace("Bow only: fully drawn hits, ","Bow: full draw, ").replace(" chance for "," chance: ").replace(" damage; CD 0s."," damage. No cooldown.").replace("combat hits mark/glow you for ","hit = Hunted/glow ").replace("additive bow damage","extra bow damage").replace("maximum HP","max HP").replace("charged hits grant ","charged hit: ").replace("melee hits suppress Umbral Precision","melee hit stops armor bow bonus");
+    };
+    int width=Math.max(24,Math.min(48,rules.getInt("presentation.description-width",34)));StringBuilder line=new StringBuilder();
+    for(String word:compact.split(" ")){if(line.length()>0&&line.length()+word.length()+1>width){l.add("§7 "+line);line.setLength(0);}if(line.length()>0)line.append(' ');line.append(word);}if(!line.isEmpty())l.add("§7 "+line);
+  }
   List<String> description(String key){
     String s=rules.getString("profiles."+key+".set"),part=rules.getString("profiles."+key+".piece","");List<String> l=new ArrayList<>();
     if(!enabled()||s==null)return l;
@@ -158,6 +178,7 @@ final class CrateAbilities implements Listener,AutoCloseable {
     for(var entry:new ArrayList<>(absorption.entrySet()))if(entry.getValue().expires<=now){Player p=Bukkit.getPlayer(entry.getKey());if(p!=null)clearAbsorption(p);else absorption.remove(entry.getKey());}
     if(++pulse%10==0){state.flushAsync();shots.values().removeIf(s->s.expires<=now);dots.values().removeIf(d->d.expires<=now);combos.values().removeIf(c->now-c.started>60000);attackCharges.values().removeIf(c->c.tick<Bukkit.getCurrentTick()-1);}
     int period=Math.max(10,rules.getInt("particles.period-ticks",40));
+    if((pulse*10)%Math.max(10,rules.getInt("hud.update-period-ticks",10))==0)Bukkit.getOnlinePlayers().forEach(this::updateHud);
     if(enabled()&&rules.getBoolean("particles.enabled",true)&&(pulse*10)%period==0)for(var entry:loadouts.entrySet())if(HERO.equals(entry.getValue().full)&&on(HERO,"astral-aegis")){
       Player p=Bukkit.getPlayer(entry.getKey());if(p!=null&&p.isOnline())p.spawnParticle(Particle.END_ROD,p.getLocation().add(0,1,0),Math.min(5,Math.max(1,rules.getInt("particles.count",2))),.3,.3,.3,0);
     }
@@ -171,7 +192,7 @@ final class CrateAbilities implements Listener,AutoCloseable {
   @EventHandler public void inventory(InventoryClickEvent e){if(e.getWhoClicked() instanceof Player p)refreshLater(p);}
   @EventHandler public void dragged(InventoryDragEvent e){if(e.getWhoClicked() instanceof Player p)refreshLater(p);}
   @EventHandler public void broken(PlayerItemBreakEvent e){refreshLater(e.getPlayer());}
-  @EventHandler public void quit(PlayerQuitEvent e){clearAbsorption(e.getPlayer());loadouts.remove(e.getPlayer().getUniqueId());combos.remove(e.getPlayer().getUniqueId());attackCharges.remove(e.getPlayer().getUniqueId());state.flushSync();}
+  @EventHandler public void quit(PlayerQuitEvent e){clearAbsorption(e.getPlayer());loadouts.remove(e.getPlayer().getUniqueId());combos.remove(e.getPlayer().getUniqueId());attackCharges.remove(e.getPlayer().getUniqueId());hud.remove(e.getPlayer().getUniqueId());state.flushSync();}
   @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void attackCharge(io.papermc.paper.event.player.PrePlayerAttackEntityEvent e){
     if(enabled()&&e.willAttack()&&loadout(e.getPlayer()).hand!=null)attackCharges.put(e.getPlayer().getUniqueId(),new AttackCharge(e.getAttacked().getUniqueId(),e.getPlayer().getAttackCooldown(),Bukkit.getCurrentTick()));
   }
@@ -320,6 +341,27 @@ final class CrateAbilities implements Listener,AutoCloseable {
     });
   }
   String report(Player p){Loadout l=loadout(p);return "Set: "+(l.full==null?"none":l.full+" 4/4")+"; hand: "+l.hand+"; shield synergy: "+imperialShield(p)+"; Blessing "+(state.remaining(p.getUniqueId(),"sovereign-blessing")+999)/1000+"s; Second Life "+(state.remaining(p.getUniqueId(),"sovereign-second-life")+999)/1000+"s; Totem lock "+(state.remaining(p.getUniqueId(),"totem_lock")+999)/1000+"s";}
+  String hudValue(UUID player,String key){return hud.getOrDefault(player,Map.of()).getOrDefault(key,key.equals("active")||key.endsWith("_active")?"false":"");}
+  private void updateHud(Player p){
+    Map<String,String> values=new HashMap<>();List<String[]> rows=new ArrayList<>();Loadout l=loadout(p);
+    if(enabled()&&rules.getBoolean("hud.enabled",true)&&!p.isDead()){
+      if(imperialShield(p)){hudRow(rows,p,IMPERIAL,"sovereign-blessing","Blessing","shield");hudRow(rows,p,IMPERIAL,"sovereign-second-life","Second Life","heart");}
+      if(IMPERIAL.equals(l.full))hudRow(rows,p,IMPERIAL,"turtles-last-stand","Turtle Guard","shield");
+      if(DARK.equals(l.full))hudRow(rows,p,DARK,"last-dominion","Last Dominion","heart");
+      if(is(l.hand,DARK,"bow"))hudRow(rows,p,DARK,"thunderstrike","Thunderstrike","bolt");
+      if(HERO.equals(l.full)&&is(l.hand,HERO,"sword"))hudRow(rows,p,HERO,"shieldforge","Shieldforge","shield");
+      if(CURSED.equals(l.full)&&is(l.hand,CURSED,"sword"))hudRow(rows,p,CURSED,"final-annotation","Annotation","book");
+      if(IMPERIAL.equals(l.full)&&is(l.hand,IMPERIAL,"sword"))hudRow(rows,p,IMPERIAL,"imperial-verdict","Imperial Verdict","sword");
+      if(is(l.hand,DRAGON,"sword")&&on(DRAGON,"dragonrend"))rows.add(new String[]{"Dragonrend","<aqua>"+pct(DRAGON,"dragonrend","chance")+" PROC","sword"});
+      if(is(l.hand,CURSED,"sword")&&on(CURSED,"blinding-script"))rows.add(new String[]{"Blinding Script","<green>ON","book"});
+      if(HERO.equals(l.full)&&on(HERO,"astral-aegis"))rows.add(new String[]{"Astral Aegis","<green>ACTIVE","shield"});
+      hudLock(rows,p,IMPERIAL,"sovereigns-curse","totem_lock","Totem Seal","lock");hudLock(rows,p,IMPERIAL,"sovereigns-commitment","pearl_lock","Pearl Lock","lock");hudLock(rows,p,CURSED,"forbidden-dependency","healing_lock","Healing Lock","lock");hudLock(rows,p,DRAGON,"hunters-vulnerability","hunted","Hunted","sword");hudLock(rows,p,DARK,"broken-concentration","broken_concentration","Broken Focus","bow");
+    }
+    values.put("active",String.valueOf(!rows.isEmpty()));for(int i=0;i<Math.min(6,rows.size());i++){String prefix="slot"+(i+1)+"_";String[] row=rows.get(i);values.put(prefix+"active","true");values.put(prefix+"name",row[0]);values.put(prefix+"state",row[1]);values.put(prefix+"type",row[2]);}hud.put(p.getUniqueId(),Map.copyOf(values));
+  }
+  private String timer(Player p,String key){long seconds=(state.remaining(p.getUniqueId(),key)+999)/1000;return seconds==0?"<green>READY":seconds>=60?"<gold>"+(seconds/60)+":"+String.format(java.util.Locale.ROOT,"%02d",seconds%60):"<gold>"+seconds+"s";}
+  private void hudRow(List<String[]> rows,Player p,String set,String ability,String name,String type){if(on(set,ability))rows.add(new String[]{name,timer(p,ability),type});}
+  private void hudLock(List<String[]> rows,Player p,String set,String ability,String key,String name,String type){if(on(set,ability)&&!ready(p,key))rows.add(new String[]{name,timer(p,key).replace("<gold>","<red>"),type});}
   Set<String> settingKeys(){Set<String> result=new TreeSet<>();for(String k:rules.getKeys(true))if(!k.startsWith("profiles.")&&!rules.isConfigurationSection(k))result.add(k);return result;}
   Object setting(String key){return rules.get(key);}
   void resetCooldowns(Player p){state.reset(p.getUniqueId());combos.remove(p.getUniqueId());state.flushSync();}

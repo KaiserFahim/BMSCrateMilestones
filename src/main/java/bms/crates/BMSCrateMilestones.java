@@ -25,6 +25,7 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
   private YamlConfiguration ledger;
   private CrateEquipmentSync equipmentSync;
   private CrateAbilities abilities;
+  private CratePlaceholders cratePlaceholders;
   private final Map<String,List<String>> legacyByName=new HashMap<>();
   private Path ledgerPath;
   private final Map<UUID,String> menus = new HashMap<>();
@@ -45,6 +46,7 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
     getCommand("bmscrateadmin").setExecutor(this);
     indexLegacyProfiles();
     try {abilities=new CrateAbilities(this,this::legacyProfile);}catch(Exception e){throw new IllegalStateException("Cannot safely load crate abilities",e);}
+    if(Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")){cratePlaceholders=new CratePlaceholders(abilities);cratePlaceholders.register();}
     equipmentSync=new CrateEquipmentSync(this);
     Bukkit.getPluginManager().registerEvents(equipmentSync,this);
     equipmentSync.request("startup",false);
@@ -268,7 +270,7 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
     else if(args.length==4&&Set.of("give","certify").contains(args[0])){try{String set=CrateAbilities.setName(args[2]);for(String part:List.of("helmet","chestplate","leggings","boots","sword","axe","pickaxe","hoe","shovel","bow","crossbow","shield","fishingrod","mace","spear"))if(abilities.findProfile(set,part)!=null)options.add(part);}catch(Exception ignored){}}
     String prefix=args[args.length-1].toLowerCase(Locale.ROOT);return options.stream().filter(s->s.toLowerCase(Locale.ROOT).startsWith(prefix)).toList();
   }
-  @Override public void onDisable(){if(abilities!=null)abilities.close();}
+  @Override public void onDisable(){if(cratePlaceholders!=null)cratePlaceholders.unregister();if(abilities!=null)abilities.close();}
   public boolean onCommand(CommandSender sender,Command cmd,String label,String[] args) {
     if(args.length>0&&args[0].equalsIgnoreCase("reload")&&sender.hasPermission("bmscrates.admin")){
       reloadConfig();indexLegacyProfiles();try{abilities.reload();}catch(Exception e){sender.sendMessage("Ability reload refused: "+e.getMessage());return true;}equipmentSync.request("crate config reload",true);sender.sendMessage("BMS PT configuration reloaded; player progress preserved.");return true;

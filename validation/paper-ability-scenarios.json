@@ -21,7 +21,8 @@
     "absorption-expiry",
     "reload",
     "physical-totem-save",
-    "native-sword-swing"
+    "native-sword-swing",
+    "presentation-hud"
   ],
   "native_resurrection_prevented_death": true,
   "individual_cooldowns_tested": true,

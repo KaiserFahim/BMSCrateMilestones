@@ -1,6 +1,6 @@
 # BMSCrateMilestones
 
-Version **1.3.0-crate-abilities**, updated 8 December 2026 for BMS New.
+Version **1.3.1-compact-lore-hud**, updated 8 December 2026 for BMS New.
 
 The plugin tracks crate-opening milestones and gives persistent, once-per-player
 collection rewards. Equipment rewards and their ExcellentCrates previews now
@@ -177,3 +177,38 @@ The equipment editor displays the crate requirements and numeric parameters in
 comparison. Parameter boxes save team proposals, with full/changed-only exports
 pointing to abilities.yml. Apply approved set-wide proposals to that file or via
 `/bmscrateadmin set`; website edits do not silently change the game.
+
+## Compact ability lore and cooldown HUD (1.3.1)
+
+Ability names use compact stitched pixel badges with wrapped descriptions below
+(maximum 34 characters per description line by default). The crate-only attribute
+summary stays; the duplicate vanilla equipment-attribute block is hidden. Combat
+rules, chances, cooldowns, enchantment presets and reward weights are unchanged.
+
+The optional PlaceholderAPI expansion `bmscrate` exposes immutable HUD snapshots.
+MythicHUD displays up to six compact icon rows at the upper left, each with a short
+name and READY, m:ss or seconds. Blessing and Second Life remain separate; Totem
+Seal, Pearl Lock, Healing Lock, Hunted and Broken Focus show their active timers.
+Non-cooldown sword abilities show ON or their proc chance rather than a fictitious
+recharge. Irrelevant rows disappear when equipment requirements are absent;
+active timed penalties remain visible after unequipping, matching their mechanics.
+
+- `abilities.yml`: `presentation.description-width`, `presentation.stitch-names`,
+  `presentation.hide-duplicate-attributes` (default true), glyph mappings,
+  `hud.enabled` and `hud.update-period-ticks` (default 10, minimum 10).
+- `/bmscrateadmin reload` applies lore/HUD switches and synchronizes fresh rewards.
+- Position/size: `MythicHUD/layouts/bms_crate_abilities-layout.yml` and
+  `MythicHUD/hud_assets/hud/bms_crate_abilities.yml`. Defaults: upper-left origin,
+  x +10, y -30, small 18px icon frames; use `/hud reload` after asset changes,
+  then `/iazip` to merge the new HUD and ItemsAdder font assets into the client pack.
+- Players need the updated server resource pack. Already-issued physical items
+  keep their old lore; reopening crates or using the admin give commands obtains
+  freshly built compact versions. Stats/enchants of held items are not stripped.
+
+HUD reads never inspect inventories or perform IO: the engine publishes snapshots
+twice per second from cached six-slot loadouts, and placeholder requests read a
+concurrent immutable map. No added combat task or extra particles are needed.
+The bundled server presentation configs require their corresponding font/icon
+assets, installed on BMS New. New badge art uses original code-native pixel glyphs
+in the supplied Stitch visual style; purchased pack files and rank configurations
+are not included in the public source archive.
