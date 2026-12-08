@@ -1,7 +1,7 @@
 {
-  "version": "1.2.1-crate-preview",
+  "version": "1.3.0-crate-abilities",
   "local_date": "2026-12-08",
-  "jar_sha256": "bb2feaa764f715da726bce620c986ca675c90bd88ef3be26d08ebb215d97c9ed",
+  "jar_sha256": "778c8968e491a0beadb0c9aac18c348b39c6a901aa34c40b9dd1d558b6eabddc",
   "compiler": "OpenJDK 25.0.2",
   "release": 21,
   "dependencies": {
@@ -11,5 +11,5 @@
     "nightcore": "2.16.7",
     "AdvancedEnchantments": "9.24.15"
   },
-  "rebuild_check": "Every deployed class and resource matched the independent build.ps1 build."
+  "rebuild_check": "Built with build.ps1; native Paper tests passed; deployed and release hashes recorded."
 }

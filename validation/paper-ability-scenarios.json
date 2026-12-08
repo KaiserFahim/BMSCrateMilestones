@@ -1,0 +1,30 @@
+{
+  "real_paper_tests": [
+    "prepare",
+    "ordinary",
+    "dragon",
+    "dark",
+    "dark-low",
+    "hero",
+    "cursed",
+    "imperial",
+    "turtle",
+    "resurrection",
+    "totem-lock",
+    "respawn",
+    "shield-only",
+    "respawn",
+    "armor-only",
+    "respawn",
+    "native-totem",
+    "partial-and-cancelled",
+    "absorption-expiry",
+    "reload",
+    "physical-totem-save",
+    "native-sword-swing"
+  ],
+  "native_resurrection_prevented_death": true,
+  "individual_cooldowns_tested": true,
+  "ordinary_items_excluded": true,
+  "config_reload_tested": true
+}

@@ -1,40 +1,40 @@
 # Validation — 8 December 2026
 
-Version: `1.2.1-crate-preview`.
+Version: `1.3.0-crate-abilities`.
 
-- Compiled against the server's Paper, ItemsAdder, ExcellentCrates, nightcore and
-  AdvancedEnchantments APIs. The standalone `build.ps1` build reproduced every
-  deployed class and resource.
-- Installed with local/server backups and restarted BMS New successfully.
-- Verified 72 generated equipment templates: item IDs, durability, armor,
-  toughness, knockback resistance, melee damage and attack speed.
-- Verified 72 actual ExcellentCrates reward stacks and their preview icons against
-  the plugin's serialized outputs. The plugin also required a successful item
-  serialization round trip before publishing the batch.
-- Verified Protection VI on the four Imperial Drakegoat armor pieces. Other
-  configured Imperial crate enchantments were retained.
-- Verified the restored original vanilla and AdvancedEnchantments presets on all
-  15 Cursed Archivist crate/milestone equipment profiles. The base ItemsAdder
-  definitions remain unenchanted.
-- Compared reward configuration with the backups: weights and other reward
-  settings outside item/preview content were unchanged. Milestone mappings were
-  unchanged. The integration does not rewrite player progress or crate keys.
-- Startup dependency readiness retry completed successfully after the delayed
-  AdvancedEnchantments registration.
-- `/bmscrateadmin audit` validated 5 crates and 77 milestone reward definitions.
-- Verified the actual ExcellentCrates runtime registry: 72 loaded preview icons,
-  delivered reward items and rendered descriptions match the equipment builder.
-  This includes restored Cursed presets and Imperial armor Protection VI.
-- `/bmscrateadmin reload` refreshed and verified all 72 loaded rewards without a
-  backend restart, with **0 changed files** on the no-op refresh.
-- `/bmscrateadmin verify` passed for all 72 loaded rewards.
-- Inspected the Pity menu construction path: it retains item lore and appends
-  progress/status lines, instead of replacing enchantment descriptions.
-- Public equipment editor check passed: crate Protection VI is separate from
-  base-item enchantments, Cursed old crate presets are present, comparison copying includes
-  crate values, corrected weapon inputs are present, and no browser errors.
+- 22 deterministic assertions cover damage math, equipment identity, healing caps,
+  native resurrection selection and persistent independent state deadlines.
+- Isolated Paper 26.2 build 129 with two real protocol clients exercised all five
+  sets, ordinary-item exclusion, damage reductions, sword and bow procs, cancelled
+  and partial hits, actual native Player.attack swings, absorption expiry, health
+  modifiers, blindness, lifesteal/healing lock and reload without timer reset.
+- Native fatal damage tested Blessing, Second Life, independent cooldown return,
+  no PlayerDeathEvent on saves, four golden hearts, physical Totem preservation,
+  curse blocking ordinary Totems, and actual death when both saves are unavailable.
+- Shield alone and armor alone cannot revive; ordinary Totems work outside curse.
+- Installed with local/server backups; final live reward/cache verification and
+  reload/audit results are recorded below after deployment.
+- Browser checks preserve prior crate enchantment/stat reporting and verify new
+  ability descriptions, numeric comparison proposals, original values and both
+  export modes. Test writes were intercepted; the shared database was untouched.
 
-No test rewards were issued to players. Already-issued inventory items were not
-migrated. The repository resource configuration and server example were compared
-with the active server configuration and match its values. Other unrelated server
-startup warnings are outside this validation.
+Gameplay tests isolate the engine on real Paper. They do not claim to reproduce
+all combinations of other combat plugins or a populated-server load test. Native
+Totem saves avoid the installed dungeons' PlayerDeathEvent life-counting path;
+actual dungeon encounters were not run with production players.
+
+## BMS New live verification
+
+- Final 1.3.0 build started successfully; no deprecated attack-event registration.
+- 72 templates have crate provenance markers and retain expected item IDs,
+  durability, attributes and configured vanilla/AE enchantment presets.
+- All 72 actual saved reward items and preview icons match generated tags;
+  non-item reward rules remain equal to the pre-deployment backups.
+- Plugin verified 72 loaded rewards, delivered stacks and rendered descriptions.
+- Audit passed for 5 crates and 77 milestone rewards.
+- In-game reload command succeeded; subsequent sync verified 72 rewards with
+  zero changed files. Approved live abilities.yml matched the source.
+- Delayed AdvancedEnchantments initialization needed one readiness retry; the
+  bounded retry completed successfully before final verification.
+- Website comparison input and both exports passed browser validation. Existing
+  Imperial Protection VI and restored Cursed crate presets still display correctly.

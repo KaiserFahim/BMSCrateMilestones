@@ -1,0 +1,325 @@
+enabled: true
+charged-hit-threshold: 0.99
+particles:
+  enabled: true
+  period-ticks: 40
+  count: 2
+legacy-crate-migration: true
+sets:
+  dragonslayer:
+    wyrmguard:
+      reduction: 0.3
+      enabled: true
+    dragonrend:
+      chance: 0.2
+      extra-damage: 0.2
+      cooldown-seconds: 0
+      enabled: true
+    hunters-vulnerability:
+      duration-seconds: 8
+      player-damage-extra: 0.1
+      enabled: true
+  dark_lord:
+    umbral-precision:
+      extra-bow-damage: 0.2
+      enabled: true
+    last-dominion:
+      health-threshold: 0.35
+      absorption-hp: 4
+      duration-seconds: 5
+      cooldown-seconds: 35
+      enabled: true
+    dark-resonance:
+      extra-bow-damage: 0.05
+      enabled: true
+    thunderstrike:
+      chance: 0.2
+      bonus-damage-hp: 3
+      cooldown-seconds: 6
+      enabled: true
+    broken-concentration:
+      duration-seconds: 4
+      enabled: true
+    shadows-fragility:
+      extra-incoming-damage: 0.1
+      enabled: true
+  hero:
+    astral-aegis:
+      reduction: 0.2
+      enabled: true
+    shieldforge:
+      absorption-hp: 4
+      duration-seconds: 6
+      cooldown-seconds: 10
+      enabled: true
+    aegis-fracture:
+      extra-chestplate-wear: 1
+      enabled: true
+  cursed_archivist:
+    forbidden-knowledge:
+      maximum-health-hp: 8
+      enabled: true
+    sanguine-covenant:
+      healing-fraction: 0.25
+      enabled: true
+    final-annotation:
+      hits: 3
+      window-seconds: 6
+      bonus-damage-hp: 3
+      cooldown-seconds: 12
+      enabled: true
+    blinding-script:
+      duration-seconds: 0.8
+      enabled: true
+    forbidden-dependency:
+      duration-seconds: 6
+      enabled: true
+  imperial_drakegoat:
+    sovereign-guard:
+      reduction: 0.2
+      enabled: true
+    turtles-last-stand:
+      health-threshold: 0.3
+      duration-seconds: 15
+      cooldown-seconds: 60
+      resistance-amplifier: 2
+      slowness-amplifier: 3
+      enabled: true
+    imperial-verdict:
+      chance: 0.15
+      extra-damage: 0.2
+      cooldown-seconds: 8
+      enabled: true
+    sovereigns-fury:
+      health-threshold: 0.3
+      extra-damage: 0.2
+      enabled: true
+    sovereigns-commitment:
+      duration-seconds: 15
+      enabled: true
+    sovereign-blessing:
+      cooldown-seconds: 300
+      enabled: true
+    sovereign-second-life:
+      cooldown-seconds: 300
+      enabled: true
+    sovereigns-curse:
+      duration-seconds: 600
+      enabled: true
+profiles:
+  dragon_fossil_dragon_fossil_helmet:
+    set: dragonslayer
+    piece: helmet
+  dragon_fossil_dragon_fossil_chestplate:
+    set: dragonslayer
+    piece: chestplate
+  dragon_fossil_dragon_fossil_leggings:
+    set: dragonslayer
+    piece: leggings
+  dragon_fossil_dragon_fossil_boots:
+    set: dragonslayer
+    piece: boots
+  dragon_fossil_dragon_fossil_sword:
+    set: dragonslayer
+    piece: sword
+  dragon_fossil_dragon_fossil_axe:
+    set: dragonslayer
+    piece: axe
+  dragon_fossil_dragon_fossil_pickaxe:
+    set: dragonslayer
+    piece: pickaxe
+  dragon_fossil_dragon_fossil_shovel:
+    set: dragonslayer
+    piece: shovel
+  dragon_fossil_dragon_fossil_hoe:
+    set: dragonslayer
+    piece: hoe
+  dragon_fossil_dragon_fossil_spear:
+    set: dragonslayer
+    piece: spear
+  dark_metal_dark_metal_helmet:
+    set: dark_lord
+    piece: helmet
+  dark_metal_dark_metal_chestplate:
+    set: dark_lord
+    piece: chestplate
+  dark_metal_dark_metal_leggings:
+    set: dark_lord
+    piece: leggings
+  dark_metal_dark_metal_boots:
+    set: dark_lord
+    piece: boots
+  dark_metal_dark_metal_sword:
+    set: dark_lord
+    piece: sword
+  dark_metal_dark_metal_axe:
+    set: dark_lord
+    piece: axe
+  dark_metal_dark_metal_pickaxe:
+    set: dark_lord
+    piece: pickaxe
+  dark_metal_dark_metal_shovel:
+    set: dark_lord
+    piece: shovel
+  dark_metal_dark_metal_hoe:
+    set: dark_lord
+    piece: hoe
+  dark_metal_dark_metal_spear:
+    set: dark_lord
+    piece: spear
+  star_metal_star_metal_helmet:
+    set: hero
+    piece: helmet
+  star_metal_star_metal_chestplate:
+    set: hero
+    piece: chestplate
+  star_metal_star_metal_leggings:
+    set: hero
+    piece: leggings
+  star_metal_star_metal_boots:
+    set: hero
+    piece: boots
+  star_metal_star_metal_sword:
+    set: hero
+    piece: sword
+  star_metal_star_metal_axe:
+    set: hero
+    piece: axe
+  star_metal_star_metal_pickaxe:
+    set: hero
+    piece: pickaxe
+  star_metal_star_metal_shovel:
+    set: hero
+    piece: shovel
+  star_metal_star_metal_hoe:
+    set: hero
+    piece: hoe
+  star_metal_star_metal_spear:
+    set: hero
+    piece: spear
+  cursed_archivist_cursed_archivist_helmet:
+    set: cursed_archivist
+    piece: helmet
+  cursed_archivist_cursed_archivist_chestplate:
+    set: cursed_archivist
+    piece: chestplate
+  cursed_archivist_cursed_archivist_leggings:
+    set: cursed_archivist
+    piece: leggings
+  cursed_archivist_cursed_archivist_boots:
+    set: cursed_archivist
+    piece: boots
+  cursed_archivist_cursed_archivist_sword:
+    set: cursed_archivist
+    piece: sword
+  cursed_archivist_cursed_archivist_axe:
+    set: cursed_archivist
+    piece: axe
+  cursed_archivist_cursed_archivist_pickaxe:
+    set: cursed_archivist
+    piece: pickaxe
+  cursed_archivist_cursed_archivist_shovel:
+    set: cursed_archivist
+    piece: shovel
+  cursed_archivist_cursed_archivist_hoe:
+    set: cursed_archivist
+    piece: hoe
+  cursed_archivist_cursed_archivist_spear:
+    set: cursed_archivist
+    piece: spear
+  cursed_archivist_cursed_archivist_bow:
+    set: cursed_archivist
+    piece: bow
+  cursed_archivist_cursed_archivist_crossbow:
+    set: cursed_archivist
+    piece: crossbow
+  cursed_archivist_cursed_archivist_shield:
+    set: cursed_archivist
+    piece: shield
+  cursed_archivist_cursed_archivist_fishingrod:
+    set: cursed_archivist
+    piece: fishingrod
+  cursed_archivist_cursed_archivist_mace:
+    set: cursed_archivist
+    piece: mace
+  imperial_drakegoat_imperial_drakegoat_helmet:
+    set: imperial_drakegoat
+    piece: helmet
+  imperial_drakegoat_imperial_drakegoat_chestplate:
+    set: imperial_drakegoat
+    piece: chestplate
+  imperial_drakegoat_imperial_drakegoat_leggings:
+    set: imperial_drakegoat
+    piece: leggings
+  imperial_drakegoat_imperial_drakegoat_boots:
+    set: imperial_drakegoat
+    piece: boots
+  imperial_drakegoat_imperial_drakegoat_sword:
+    set: imperial_drakegoat
+    piece: sword
+  imperial_drakegoat_imperial_drakegoat_axe:
+    set: imperial_drakegoat
+    piece: axe
+  imperial_drakegoat_imperial_drakegoat_pickaxe:
+    set: imperial_drakegoat
+    piece: pickaxe
+  imperial_drakegoat_imperial_drakegoat_shovel:
+    set: imperial_drakegoat
+    piece: shovel
+  imperial_drakegoat_imperial_drakegoat_hoe:
+    set: imperial_drakegoat
+    piece: hoe
+  imperial_drakegoat_imperial_drakegoat_spear:
+    set: imperial_drakegoat
+    piece: spear
+  imperial_drakegoat_imperial_drakegoat_bow:
+    set: imperial_drakegoat
+    piece: bow
+  imperial_drakegoat_imperial_drakegoat_crossbow:
+    set: imperial_drakegoat
+    piece: crossbow
+  imperial_drakegoat_imperial_drakegoat_shield:
+    set: imperial_drakegoat
+    piece: shield
+  imperial_drakegoat_imperial_drakegoat_fishingrod:
+    set: imperial_drakegoat
+    piece: fishingrod
+  imperial_drakegoat_imperial_drakegoat_mace:
+    set: imperial_drakegoat
+    piece: mace
+  dragon_fossil_dragon_fossil_bow:
+    set: dragonslayer
+    piece: bow
+  dragon_fossil_dragon_fossil_shield:
+    set: dragonslayer
+    piece: shield
+  dragon_fossil_dragon_fossil_crossbow:
+    set: dragonslayer
+    piece: crossbow
+  dragon_fossil_dragon_fossil_mace:
+    set: dragonslayer
+    piece: mace
+  star_metal_star_metal_bow:
+    set: hero
+    piece: bow
+  star_metal_star_metal_shield:
+    set: hero
+    piece: shield
+  star_metal_star_metal_crossbow:
+    set: hero
+    piece: crossbow
+  star_metal_star_metal_fishingrod:
+    set: hero
+    piece: fishingrod
+  dark_metal_dark_metal_bow:
+    set: dark_lord
+    piece: bow
+  dark_metal_dark_metal_shield:
+    set: dark_lord
+    piece: shield
+  dark_metal_dark_metal_crossbow:
+    set: dark_lord
+    piece: crossbow
+  dark_metal_dark_metal_fishingrod:
+    set: dark_lord
+    piece: fishingrod

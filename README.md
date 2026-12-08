@@ -1,6 +1,6 @@
 # BMSCrateMilestones
 
-Version **1.2.1-crate-preview**, updated 8 December 2026 for BMS New.
+Version **1.3.0-crate-abilities**, updated 8 December 2026 for BMS New.
 
 The plugin tracks crate-opening milestones and gives persistent, once-per-player
 collection rewards. Equipment rewards and their ExcellentCrates previews now
@@ -56,8 +56,9 @@ batch is published. Late dependency initialization receives at most four retries
 - Base damage lore is labeled before enchantment bonuses.
 
 Drop weights, filler rewards, keys, milestone thresholds and player progress are
-outside the equipment sync writes. Already-issued player items are not migrated
-or stripped of player-added enchantments by this feature.
+outside the equipment sync writes. Already-issued player items retain their stats and player-added enchantments.
+Recognizable old crate items receive the crate provenance marker on equip; ordinary
+ItemsAdder items do not. Renamed old rewards need explicit administrator certification.
 
 ## Build
 
@@ -80,3 +81,99 @@ The December 5 archive, old JAR, recovered source and historical patches remain 
 `ARCHIVE-MANIFEST.json`, `ARCHIVE-README.md`, `recovered-live-source/`,
 `source-history/` and `recovery-scripts/`. They are historical references, not
 current compilation inputs. Existing licenses and notices continue to apply.
+
+## Crate set abilities and testing
+
+The five crate sets now have event-driven conditional abilities. These are BMS
+set mechanics, not transferable AdvancedEnchantments books. Existing crate AE
+and vanilla enchantment presets are retained. Only crate/milestone provenance
+items qualify; four matching armor pieces are required for armor abilities.
+Tools retain their configured equipment statistics; they gain no invented sword
+abilities. Ordinary ItemsAdder copies do not gain these abilities.
+
+Settings: `plugins/BMSCrateMilestones/abilities.yml`. Fractions use `0.20 = 20%`.
+Each ability has an `enabled` switch; chances, damage, health, duration and
+cooldowns are configurable. Save and run `/bmscrateadmin reload`. This refreshes
+rewards/previews too. Reloading does not reset cooldowns. Editing ability rules
+never requires a server restart; replacing the Java JAR still does.
+
+```
+/bmscrateadmin settings dragonslayer
+/bmscrateadmin set sets.dragonslayer.wyrmguard.reduction 0.30
+/bmscrateadmin reload
+/bmscrateadmin sync
+/bmscrateadmin verify
+/bmscrateadmin giveset <online-player> dragonslayer
+/bmscrateadmin giveset <online-player> dark_lord
+/bmscrateadmin giveset <online-player> hero
+/bmscrateadmin giveset <online-player> cursed_archivist
+/bmscrateadmin giveset <online-player> imperial_drakegoat
+/bmscrateadmin give <online-player> dark_lord bow
+/bmscrateadmin give <online-player> imperial_drakegoat shield
+/bmscrateadmin abilities <online-player>
+/bmscrateadmin resetcooldowns <online-player>
+```
+
+`giveset` gives four armor pieces and the matching sword; Dark Lord also includes
+its bow and Imperial its shield. `give` supports individual configured pieces,
+including tools, with tab completion and optional amount (1–36). Free inventory
+space is required; commands do not spend keys or award milestone progress.
+Permission: `bmscrates.admin`, default OP; LuckPerms `*` satisfies it. No new global
+permission grants are needed. Use Survival and disable god mode for combat tests.
+For a verified renamed old reward, hold it in the main hand and use
+`/bmscrateadmin certify <player> <set> <piece>`; this checks the ItemsAdder ID,
+retains its other metadata and is an explicit admin trust operation.
+
+- Dragonslayer: Wyrmguard −30% hostile damage; being hit marks/glows the wearer
+  Hunted for 8s with +10% incoming player damage. Sword-only Dragonrend: fully
+  charged hits have 20% chance for +20% damage, no cooldown.
+- Dark Lord: full set +20% bow damage; matching bow adds 5 percentage points
+  (25% total). Below 35% HP: +4 absorption HP for 5s, 35s cooldown. Melee hits
+  suppress the armor bow bonus for 4s. Full set takes +10% all-source damage.
+  Bow-only Thunderstrike: fully drawn hit has 20% chance for +3 raw lightning
+  damage, 6s cooldown; harmless visual, no fire or block damage.
+- Hero: full set continuously reduces combat damage 20%; subtle ready particles.
+  Matching sword plus full set grants 4 absorption HP for 6s on charged hits,
+  10s cooldown, no self stacking. Received combat hits cost +1 chestplate durability.
+- Cursed Archivist: full set +8 max HP and heals 25% of actual attributable damage
+  dealt (overkill excluded). Lifesteal blocks other healing for 6s, refreshing on
+  further healing; own lifesteal remains usable. Full set plus sword: three fully
+  charged hits on the same target within 6s add 3 raw damage, 12s cooldown.
+  Sword alone refreshes 0.8s blindness on fully charged hits.
+- Imperial: full set reduces damage from every source 20%. Below 30% HP grants
+  Resistance III + Slowness IV for 15s, 60s cooldown; triggers a 15s ender pearl
+  lock. Full set plus sword: charged hits have 15% chance for +20% damage, 8s
+  cooldown and harmless flames. Sword alone deals +20% damage below 30% HP.
+
+### Imperial resurrection order
+
+Both abilities require all four matching crate armor pieces AND the matching
+Imperial shield held in either hand. Blessing takes priority when ready and uses
+native Totem resurrection: 1 HP, four golden hearts, Regeneration II 45s,
+Fire Resistance I 40s and Absorption II 5s. If Blessing is cooling, Second Life
+can save the player and restore 100% of current maximum HP with the same effects.
+Each has its own independent 300s cooldown. Either refreshes a 600s curse blocking
+ordinary Totems, while the two custom saves remain eligible. Both cooling or
+missing required gear means no custom save. Gear swaps, relogs and restarts do
+not clear these timers. Native Totem bypass causes such as `/kill` remain lethal.
+These are before-death saves; they produce no PlayerDeathEvent when successful.
+No dungeon life counters or dungeon code are modified.
+
+### Performance and persistence
+
+Cached six-slot equipment checks refresh on equipment events. Combat uses cached
+loadouts, simple maps and the supported Paper pre-attack event; no per-tick world,
+entity or inventory scans. Hero particles use two particles every 40 ticks only
+for eligible wearers. Short bookkeeping is bounded and expired entries are pruned.
+Normal state snapshots write asynchronously every 5s. Resurrection cooldowns are
+synchronously fsynced before granting a save to prevent crash-reset exploits;
+that rare operation can incur disk latency. State uses atomic replacement and a
+previous copy, and unreadable state fails closed. No zero-lag guarantee is made.
+Transient health/absorption modifiers belong to this plugin and are removed safely.
+Existing equipped item lore updates when a freshly generated item is obtained;
+ability calculations always use current settings.
+
+The equipment editor displays the crate requirements and numeric parameters in
+comparison. Parameter boxes save team proposals, with full/changed-only exports
+pointing to abilities.yml. Apply approved set-wide proposals to that file or via
+`/bmscrateadmin set`; website edits do not silently change the game.

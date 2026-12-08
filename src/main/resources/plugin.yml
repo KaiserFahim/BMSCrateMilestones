@@ -1,5 +1,5 @@
 name: BMSCrateMilestones
-version: 1.2.1-crate-preview
+version: 1.3.0-crate-abilities
 main: bms.crates.BMSCrateMilestones
 api-version: '1.21'
 depend:
@@ -9,7 +9,7 @@ depend:
 - nightcore
 commands:
   bmscrateadmin:
-    description: Crate integration diagnostics
+    description: Crate rewards, reloadable abilities and administrative item spawning
     permission: bmscrates.admin
 permissions:
   bmscrates.admin:

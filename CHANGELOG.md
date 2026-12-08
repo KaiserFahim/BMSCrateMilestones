@@ -1,5 +1,16 @@
 # Changes
 
+## 1.3.0-crate-abilities — 8 December 2026
+
+- Add approved five-set crate abilities, drawbacks, independent Imperial native
+  resurrection cooldowns, persistent Totem curse, and crate provenance checks.
+- Add reloadable abilities.yml, safe setting updates/backups, admin give/giveset,
+  active-loadout inspection, certification and test-only cooldown reset commands.
+- Keep existing crate presets, rewards, progress, base items and dungeon code.
+- Use supported Paper pre-attack capture for real fully charged sword swings.
+- Add deterministic and real-Paper integration coverage, plus editor ability
+  descriptions and editable shared proposals with correct configuration exports.
+
 ## 1.2.1-crate-preview — 8 December 2026
 
 - Restore the original Cursed Archivist vanilla and custom enchantments in crate

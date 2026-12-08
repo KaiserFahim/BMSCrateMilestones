@@ -24,6 +24,8 @@ import java.util.*;
 public final class BMSCrateMilestones extends JavaPlugin implements Listener, CommandExecutor {
   private YamlConfiguration ledger;
   private CrateEquipmentSync equipmentSync;
+  private CrateAbilities abilities;
+  private final Map<String,List<String>> legacyByName=new HashMap<>();
   private Path ledgerPath;
   private final Map<UUID,String> menus = new HashMap<>();
   private final Map<UUID,Inventory> openMenus = new HashMap<>();
@@ -41,6 +43,8 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
     catch(Exception e){throw new IllegalStateException("Refusing to overwrite unreadable milestone progress",e);}
     Bukkit.getPluginManager().registerEvents(this,this);
     getCommand("bmscrateadmin").setExecutor(this);
+    indexLegacyProfiles();
+    try {abilities=new CrateAbilities(this,this::legacyProfile);}catch(Exception e){throw new IllegalStateException("Cannot safely load crate abilities",e);}
     equipmentSync=new CrateEquipmentSync(this);
     Bukkit.getPluginManager().registerEvents(equipmentSync,this);
     equipmentSync.request("startup",false);
@@ -107,7 +111,7 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
       List<String> lore=CrateEquipmentSync.lore(s,item);
       meta.setLore(lore);meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);item.setItemMeta(meta);
     }
-    return item;
+    return abilities==null?item:abilities.decorate(item,key);
   }
   private void deliver(Player p,String id) {
     String base=path(p,id);int count=ledger.getInt(base+".opened");
@@ -194,10 +198,82 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
   @EventHandler public void closed(InventoryCloseEvent e) {
     if(openMenus.get(e.getPlayer().getUniqueId())==e.getInventory()){openMenus.remove(e.getPlayer().getUniqueId());menus.remove(e.getPlayer().getUniqueId());}
   }
+  private void indexLegacyProfiles(){
+    legacyByName.clear();var section=getConfig().getConfigurationSection("gear");if(section==null)return;
+    for(String key:section.getKeys(false)){var g=section.getConfigurationSection(key);String name=g.getString("name");if(g.getBoolean("sync-stats",false)&&name!=null)legacyByName.computeIfAbsent(name.replace('&','§'),k->new ArrayList<>()).add(key);}
+  }
+  private String legacyProfile(ItemStack item){
+    if(item==null||!item.hasItemMeta()||!item.getItemMeta().hasDisplayName())return null;
+    List<String> candidates=legacyByName.get(item.getItemMeta().getDisplayName());if(candidates==null)return null;
+    CustomStack custom=CustomStack.byItemStack(item);if(custom==null)return null;
+    for(String key:candidates){
+      var g=getConfig().getConfigurationSection("gear."+key);if(!custom.getNamespacedID().equals(g.getString("item")))continue;boolean matches=true;
+      var vanilla=g.getConfigurationSection("enchants");if(vanilla!=null)for(String name:vanilla.getKeys(false)){var enchant=Enchantment.getByKey(NamespacedKey.minecraft(name));if(enchant==null||item.getEnchantmentLevel(enchant)<vanilla.getInt(name)){matches=false;break;}}
+      var ae=g.getConfigurationSection("custom-enchants");if(matches&&ae!=null)for(String name:ae.getKeys(false))if(AEAPI.getEnchantLevel(name,item)<ae.getInt(name)){matches=false;break;}
+      if(matches)return key;
+    }
+    return null;
+  }
+  private boolean abilityCommand(CommandSender sender,String[] args){
+    if(args.length==0||!Set.of("give","giveset","abilities","settings","set","certify","resetcooldowns").contains(args[0].toLowerCase(Locale.ROOT)))return false;
+    if(!sender.hasPermission("bmscrates.admin")){sender.sendMessage("§cMissing permission: bmscrates.admin");return true;}
+    try{
+      String operation=args[0].toLowerCase(Locale.ROOT);
+      if(operation.equals("resetcooldowns")){Player player=args.length>1?Bukkit.getPlayerExact(args[1]):sender instanceof Player p?p:null;if(player==null)throw new IllegalArgumentException("Use /bmscrateadmin resetcooldowns <online-player>");abilities.resetCooldowns(player);sender.sendMessage("§aReset crate ability timers for "+player.getName()+". Inventory and milestone progress unchanged.");return true;}
+      if(operation.equals("abilities")){
+        Player player=args.length>1?Bukkit.getPlayerExact(args[1]):sender instanceof Player p?p:null;
+        if(player==null)throw new IllegalArgumentException("Use /bmscrateadmin abilities <online-player>");
+        abilities.refresh(player);sender.sendMessage(abilities.report(player));return true;
+      }
+      if(operation.equals("settings")){
+        String filter=args.length>1?"sets."+CrateAbilities.setName(args[1])+".":"";
+        for(String key:abilities.settingKeys())if(filter.isEmpty()||key.startsWith(filter))sender.sendMessage(key+" = "+abilities.setting(key));return true;
+      }
+      if(operation.equals("set")){
+        if(args.length!=3)throw new IllegalArgumentException("Use /bmscrateadmin set <ability-setting-path> <value>");
+        abilities.changeSetting(args[1],args[2]);equipmentSync.request("in-game ability setting",true);sender.sendMessage("§aSaved and reloaded "+args[1]+" = "+abilities.setting(args[1])+". Reward refresh scheduled; backup saved.");return true;
+      }
+      if(args.length<3)throw new IllegalArgumentException("Use /bmscrateadmin give <player> <set> <piece> [amount] or giveset <player> <set>");
+      Player target=Bukkit.getPlayerExact(args[1]);if(target==null)throw new IllegalArgumentException("Player must be online");String set=CrateAbilities.setName(args[2]);
+      if(operation.equals("certify")){
+        if(args.length!=4)throw new IllegalArgumentException("Use /bmscrateadmin certify <player> <set> <piece> for a verified old crate item in their main hand");
+        String key=abilities.findProfile(set,args[3]);if(key==null)throw new IllegalArgumentException("Unknown crate equipment profile");
+        ItemStack held=target.getInventory().getItemInMainHand();CustomStack actual=CustomStack.byItemStack(held);
+        if(actual==null||!actual.getNamespacedID().equals(getConfig().getString("gear."+key+".item")))throw new IllegalArgumentException("Held item ID does not match the selected crate profile");
+        target.getInventory().setItemInMainHand(abilities.decorate(held,key));abilities.refreshLater(target);sender.sendMessage("§aCertified the held item as crate profile "+key+"; its stats and enchants were preserved.");return true;
+      }
+      List<String> keys=new ArrayList<>();
+      if(operation.equals("giveset")){
+        for(String part:List.of("helmet","chestplate","leggings","boots","sword")){String key=abilities.findProfile(set,part);if(key==null)throw new IllegalArgumentException("Missing profile "+part);keys.add(key);}
+        if(set.equals(CrateAbilities.DARK))keys.add(abilities.findProfile(set,"bow"));
+        if(set.equals(CrateAbilities.IMPERIAL))keys.add(abilities.findProfile(set,"shield"));
+      }else{
+        if(args.length<4||args.length>5)throw new IllegalArgumentException("Use /bmscrateadmin give <player> <set> <piece> [amount]");
+        String key=abilities.findProfile(set,args[3]);if(key==null)throw new IllegalArgumentException("Unknown piece for this crate set");int amount=args.length==5?Integer.parseInt(args[4]):1;
+        if(amount<1||amount>36)throw new IllegalArgumentException("Amount must be 1..36");for(int i=0;i<amount;i++)keys.add(key);
+      }
+      List<ItemStack> gifts=keys.stream().map(this::gear).toList();long empty=Arrays.stream(target.getInventory().getStorageContents()).filter(i->i==null||i.getType().isAir()).count();
+      if(empty<gifts.size())throw new IllegalArgumentException("Need "+gifts.size()+" empty inventory slots; nothing given");
+      for(ItemStack gift:gifts){var leftovers=target.getInventory().addItem(gift);if(!leftovers.isEmpty())throw new IllegalStateException("Inventory changed during give; no items were dropped");}
+      abilities.refreshLater(target);sender.sendMessage("§aGave "+gifts.size()+" exact crate item(s) to "+target.getName()+". No keys or milestone progress changed.");
+    }catch(Exception e){sender.sendMessage("§c"+e.getMessage());}
+    return true;
+  }
+  @Override public List<String> onTabComplete(CommandSender sender,Command cmd,String alias,String[] args){
+    if(!sender.hasPermission("bmscrates.admin"))return List.of();List<String> options=new ArrayList<>();
+    if(args.length==1)options.addAll(List.of("give","giveset","abilities","settings","set","certify","resetcooldowns","reload","sync","verify","audit","export","status"));
+    else if(args.length==2&&Set.of("give","giveset","abilities","certify","resetcooldowns").contains(args[0]))Bukkit.getOnlinePlayers().forEach(p->options.add(p.getName()));
+    else if(args.length==2&&args[0].equals("set"))options.addAll(abilities.settingKeys());
+    else if(args.length==2&&args[0].equals("settings")||args.length==3&&Set.of("give","giveset","certify").contains(args[0]))options.addAll(List.of("dragonslayer","dark_lord","hero","cursed_archivist","imperial_drakegoat"));
+    else if(args.length==4&&Set.of("give","certify").contains(args[0])){try{String set=CrateAbilities.setName(args[2]);for(String part:List.of("helmet","chestplate","leggings","boots","sword","axe","pickaxe","hoe","shovel","bow","crossbow","shield","fishingrod","mace","spear"))if(abilities.findProfile(set,part)!=null)options.add(part);}catch(Exception ignored){}}
+    String prefix=args[args.length-1].toLowerCase(Locale.ROOT);return options.stream().filter(s->s.toLowerCase(Locale.ROOT).startsWith(prefix)).toList();
+  }
+  @Override public void onDisable(){if(abilities!=null)abilities.close();}
   public boolean onCommand(CommandSender sender,Command cmd,String label,String[] args) {
     if(args.length>0&&args[0].equalsIgnoreCase("reload")&&sender.hasPermission("bmscrates.admin")){
-      reloadConfig();equipmentSync.request("crate config reload",true);sender.sendMessage("BMS PT configuration reloaded; player progress preserved.");return true;
+      reloadConfig();indexLegacyProfiles();try{abilities.reload();}catch(Exception e){sender.sendMessage("Ability reload refused: "+e.getMessage());return true;}equipmentSync.request("crate config reload",true);sender.sendMessage("BMS PT configuration reloaded; player progress preserved.");return true;
     }
+    if(abilityCommand(sender,args))return true;
     if(args.length>0&&args[0].equalsIgnoreCase("sync")&&sender.hasPermission("bmscrates.admin")){equipmentSync.request("manual sync",true);sender.sendMessage("Crate equipment sync scheduled; see console for verified result.");return true;}
     if(args.length>0&&args[0].equalsIgnoreCase("verify")&&sender.hasPermission("bmscrates.admin")){try{sender.sendMessage("Live crate verification OK: "+equipmentSync.verifyLoaded()+" rewards.");}catch(Exception e){sender.sendMessage("Live crate verification FAILED: "+e.getMessage());getLogger().log(java.util.logging.Level.SEVERE,"Live crate verification failed",e);}return true;}
     if(args.length>0&&args[0].equalsIgnoreCase("export")&&sender.hasPermission("bmscrates.admin")){
@@ -225,7 +301,7 @@ public final class BMSCrateMilestones extends JavaPlugin implements Listener, Co
     if(args.length>0&&args[0].equalsIgnoreCase("status")&&sender.hasPermission("bmscrates.admin")){
       sender.sendMessage(ledger.saveToString());return true;
     }
-    sender.sendMessage("/bmscrateadmin audit | export | status | reload | sync | verify");
+    sender.sendMessage("/bmscrateadmin audit | export | status | reload | sync | verify | give | giveset | abilities | settings | set");
     return true;
   }
 }

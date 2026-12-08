@@ -7,3 +7,7 @@ deps/
 *.dpapi
 *.db
 *.sqlite*
+ability-state.yml*
+progress.yml*
+sync-backups/
+ability-config-backups/
